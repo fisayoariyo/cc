@@ -27,7 +27,7 @@ export function dashboardMainBottomPaddingClassName(floating = false) {
   // template-literal class names are not detected and silently produce no padding,
   // which lets page content slide under the fixed mobile bottom nav).
   return floating
-    ? 'pb-[calc(88px+env(safe-area-inset-bottom,0px))]'
+    ? 'pb-[calc(96px+env(safe-area-inset-bottom,0px))]'
     : 'pb-[calc(72px+env(safe-area-inset-bottom,0px))]';
 }
 
@@ -43,49 +43,67 @@ export function DashboardMobileBottomNav({
   return (
     <nav
       className={cn(
-        'fixed z-50 flex h-[72px] items-stretch justify-around px-1 backdrop-blur-md lg:hidden',
+        'fixed z-50 lg:hidden',
         floating
-          ? 'inset-x-4 bottom-3 left-1/2 mx-auto w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl border border-[#ece8f2] bg-white/98 shadow-[0_8px_30px_rgba(31,42,36,0.12)]'
-          : 'inset-x-0 bottom-0 border-t border-border/70 bg-white/96',
+          ? 'inset-x-0 bottom-0 flex justify-center px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-2 pointer-events-none'
+          : 'inset-x-0 bottom-0 border-t border-border/70 bg-white/96 backdrop-blur-md',
       )}
-      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       aria-label="Dashboard navigation"
     >
-      {items.map((item) => {
-        const active = item.match ? item.match(pathname) : defaultMatch(pathname, item.href);
-        const Icon = item.icon;
+      <div
+        className={cn(
+          'flex items-stretch justify-around',
+          floating
+            ? 'pointer-events-auto h-[64px] w-full max-w-md rounded-full border border-white/70 bg-white/92 px-2 shadow-[0_10px_40px_rgba(31,42,36,0.16),0_2px_8px_rgba(59,28,90,0.08)] backdrop-blur-xl'
+            : 'h-[72px] w-full px-1',
+          !floating && 'pb-[env(safe-area-inset-bottom,0px)]',
+        )}
+      >
+        {items.map((item) => {
+          const active = item.match ? item.match(pathname) : defaultMatch(pathname, item.href);
+          const Icon = item.icon;
 
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn(
-              'relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium transition-colors',
-              active ? 'text-[#4b2e6f]' : 'text-muted-foreground',
-            )}
-          >
-            <span
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
               className={cn(
-                'flex h-8 w-8 items-center justify-center rounded-xl transition-colors',
-                active ? 'bg-[#4b2e6f] text-white' : 'bg-transparent',
+                'relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-medium transition-colors',
+                active ? 'text-[#3B1C5A]' : 'text-[#6b7280]',
               )}
             >
-              <Icon size={18} className={active ? 'text-white' : undefined} />
-            </span>
-            <span className="max-w-full truncate leading-none">{item.label}</span>
-            {item.badge && item.badge > 0 ? (
               <span
                 className={cn(
-                  'absolute right-[calc(50%-22px)] top-1 inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold',
-                  active ? 'bg-[#efe8f7] text-[#4b2e6f]' : 'bg-[#efe8f7] text-[#4b2e6f]',
+                  'flex h-9 w-9 items-center justify-center rounded-full transition-all duration-200',
+                  active
+                    ? 'bg-[#3B1C5A] text-white shadow-[0_4px_12px_rgba(59,28,90,0.35)] scale-105'
+                    : 'bg-transparent text-[#6b7280]',
                 )}
               >
-                {item.badge}
+                <Icon size={18} className={active ? 'text-white' : undefined} />
               </span>
-            ) : null}
-          </Link>
-        );
-      })}
+              <span
+                className={cn(
+                  'max-w-full truncate leading-none',
+                  active ? 'font-semibold text-[#3B1C5A]' : 'font-medium',
+                )}
+              >
+                {item.label}
+              </span>
+              {item.badge && item.badge > 0 ? (
+                <span
+                  className={cn(
+                    'absolute right-[calc(50%-20px)] top-0.5 inline-flex min-w-4 items-center justify-center rounded-full px-1 py-0.5 text-[9px] font-bold leading-none text-white',
+                    active ? 'bg-[#D97706]' : 'bg-[#3B1C5A]',
+                  )}
+                >
+                  {item.badge > 9 ? '9+' : item.badge}
+                </span>
+              ) : null}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }
