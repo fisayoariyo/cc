@@ -14,7 +14,11 @@ export default async function TravelDashboardLayout({
   const unreadUpdatesCount = await getUnreadNotificationsCount(viewer.userId);
 
   return (
-    <TravelDashboardShell fullName={viewer.fullName ?? viewer.email} unreadUpdatesCount={unreadUpdatesCount}>
+    <TravelDashboardShell
+      fullName={viewer.fullName ?? viewer.email}
+      photoUrl={viewer.photoUrl}
+      unreadUpdatesCount={unreadUpdatesCount}
+    >
       {children}
     </TravelDashboardShell>
   );

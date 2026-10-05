@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { getViewerContext } from '@/lib/supabase/dashboard-access';
 import type { TravelStageKey } from '@/lib/types/database';
-import { getDocumentStatusLabel, getStageLabel, getStageOptions } from '@/lib/travel-stages';
+import { getStageLabel, getStageOptions } from '@/lib/travel-stages';
 import { createNotification } from '@/lib/supabase/notifications';
 
 export async function updateTravelStage(id: string, serviceType: string, current_stage: TravelStageKey, note?: string) {
@@ -26,7 +26,7 @@ export async function updateTravelStage(id: string, serviceType: string, current
 
   const { data: app } = await supabase
     .from('travel_applications')
-    .select('id, client_id, service_type')
+    .select('id, client_id, service_type, destination')
     .eq('id', id)
     .maybeSingle();
   const { error } = await supabase.from('travel_applications').update({ current_stage }).eq('id', id);
@@ -35,10 +35,14 @@ export async function updateTravelStage(id: string, serviceType: string, current
     return { error: error.message };
   }
 
+  const stageLabel = getStageLabel(serviceType, current_stage);
+  const stageOptions = getStageOptions(serviceType);
+  const step = Math.max(1, stageOptions.findIndex((stage) => stage.value === current_stage) + 1);
+
   await supabase.from('application_stage_history').insert({
     application_id: id,
     stage_key: current_stage,
-    stage_label: getStageLabel(serviceType, current_stage),
+    stage_label: stageLabel,
     note_to_client: note?.trim() || null,
     changed_by: viewer.userId,
   });
@@ -47,15 +51,22 @@ export async function updateTravelStage(id: string, serviceType: string, current
     await createNotification({
       userId: app.client_id,
       type: 'travel',
-      title: 'Travel stage updated',
-      body: `${getStageLabel(serviceType, current_stage)}${note?.trim() ? ` - ${note.trim()}` : ''}`,
-      linkUrl: '/travel/dashboard',
-      metadata: { application_id: id, service_type: app.service_type },
+      title: `Stage Advanced to Step ${step}: ${stageLabel}`,
+      body: note?.trim() || stageLabel,
+      linkUrl: `/travel/dashboard/applications/${id}#progress`,
+      metadata: {
+        application_id: id,
+        service_type: app.service_type,
+        destination: app.destination,
+        stage: current_stage,
+        step,
+      },
     });
   }
 
   revalidatePath('/admin/travel-applications');
   revalidatePath('/travel/dashboard');
+  revalidatePath(`/travel/dashboard/applications/${id}`);
   revalidatePath('/admin');
   return { ok: true };
 }
@@ -92,19 +103,45 @@ export async function reviewApplicationDocument(
     .eq('id', id);
   if (error) return { error: error.message };
 
-  if (doc?.client_id) {
+  if (doc?.client_id && doc.application_id) {
+    const { data: app } = await supabase
+      .from('travel_applications')
+      .select('id, service_type, destination')
+      .eq('id', doc.application_id)
+      .maybeSingle();
+
+    const rawType = (doc.document_type ?? '').trim();
+    const docLabel =
+      !rawType || rawType.toLowerCase() === 'general' ? 'Document' : rawType;
+    const statusTitle =
+      status === 'accepted'
+        ? `${docLabel} Approved`
+        : status === 'rejected'
+          ? `${docLabel} Not Approved`
+          : `${docLabel} Needs Resubmit`;
+
     await createNotification({
       userId: doc.client_id,
       type: 'travel_document',
-      title: `${doc.document_type ?? 'Document'} ${getDocumentStatusLabel(status).toLowerCase()}`,
+      title: statusTitle,
       body: adminNote?.trim() || 'Your document review status has been updated.',
-      linkUrl: '/travel/dashboard',
-      metadata: { application_id: doc.application_id, document_id: id },
+      linkUrl: `/travel/dashboard/applications/${doc.application_id}#documents`,
+      metadata: {
+        application_id: doc.application_id,
+        document_id: id,
+        document_type: docLabel,
+        status,
+        service_type: app?.service_type ?? null,
+        destination: app?.destination ?? null,
+      },
     });
   }
 
   revalidatePath('/admin/travel-applications');
   revalidatePath('/travel/dashboard');
+  if (doc?.application_id) {
+    revalidatePath(`/travel/dashboard/applications/${doc.application_id}`);
+  }
   return { ok: true };
 }
 

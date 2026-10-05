@@ -103,8 +103,8 @@ export function TravelApplicationForm({
         <Button type="submit" className="rounded-full bg-[#c88a2d] text-white hover:bg-[#b67b25]" disabled={isPending}>
           {isPending ? 'Creating application...' : `Start ${selectedFlow.shortLabel} application`}
         </Button>
-        <Link href="/travel/dashboard" className="text-[15px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
-          Choose a different travel type from dashboard
+        <Link href="/travel/dashboard/applications" className="text-[15px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+          Cancel and return to applications
         </Link>
       </div>
     </form>

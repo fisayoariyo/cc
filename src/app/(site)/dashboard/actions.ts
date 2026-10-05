@@ -146,9 +146,7 @@ export async function createTravelApplication(
 
   revalidatePath('/travel/dashboard');
   revalidatePath('/travel/dashboard/applications');
-  redirect(
-    `/travel/dashboard/applications?created=${encodeURIComponent(data.id)}#application-${encodeURIComponent(data.id)}`,
-  );
+  redirect(`/travel/dashboard/applications/${data.id}`);
 }
 
 function cleanFileName(name: string): string {
