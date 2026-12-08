@@ -1,7 +1,6 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createNotificationsForAdmins } from '@/lib/supabase/notifications';
 import { sendInquiryNotification } from '@/lib/email/resend';
@@ -25,10 +24,13 @@ export async function submitInquiry(
     return { error: 'Please enter a valid email address.' };
   }
 
-  // Public contact form: a visitor is usually anonymous, so this trusted
-  // server action uses the service-role client to bypass RLS (per schema notes).
-  const supabase = createAdminClient() ?? (await createClient());
-  if (!supabase) return { error: 'Configuration missing. Please try again later.' };
+  // This server action must use the service role; falling back to the visitor's
+  // session makes the insert depend on whichever RLS policies are deployed.
+  const supabase = createAdminClient();
+  if (!supabase) {
+    console.error('submitInquiry: SUPABASE_SERVICE_ROLE_KEY is not configured.');
+    return { error: 'The contact form is temporarily unavailable. Please try again later.' };
+  }
   const { data: inquiryRow, error: insertError } = await supabase
     .from('inquiries')
     .insert({
