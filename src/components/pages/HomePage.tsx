@@ -7,6 +7,7 @@ import { Building2, Plane, Hammer, ArrowRight, Users, Award, TrendingUp } from '
 import { SuccessStoriesHomeSection } from '@/components/success-stories/success-stories-home-section';
 import { landingHeroTitle } from '@/components/landing/landing-hero-title';
 import type { SuccessStoryRow } from '@/lib/types/database';
+import Image from 'next/image';
 
 /** Deterministic layout/animation — avoids Math.random() hydration mismatch (SSR vs client). */
 const HERO_PARTICLES = Array.from({ length: 12 }, (_, i) => ({
@@ -49,9 +50,19 @@ export default function HomePage({
         style={{ y: heroY, opacity: heroOpacity }}
         className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#07192f]"
       >
+        <Image
+          src="/images/property-inspection-hero.webp"
+          alt="Charis Consult property inspector overlooking a city skyline"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div aria-hidden className="absolute inset-0 bg-[#07192f]/25" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#07192f]/10 via-[#07192f]/20 to-[#07192f]/45" />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(circle_at_78%_72%,rgba(244,141,32,0.32),transparent_36%),radial-gradient(circle_at_28%_22%,rgba(56,112,206,0.22),transparent_34%),linear-gradient(180deg,#0A1F3A_0%,#0B2444_58%,#132B4D_100%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_78%_72%,rgba(244,141,32,0.22),transparent_36%),radial-gradient(circle_at_28%_22%,rgba(56,112,206,0.16),transparent_34%),linear-gradient(180deg,rgba(10,31,58,0.32)_0%,rgba(11,36,68,0.26)_58%,rgba(19,43,77,0.40)_100%)]"
         />
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
           {heroParticlesMounted &&

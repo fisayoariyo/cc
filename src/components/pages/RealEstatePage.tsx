@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { LazyCinematicHero as CinematicHero } from '@/components/landing/lazy-cinematic-hero';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -9,6 +10,8 @@ import { ArrowRight, Building2, Home, MapPin } from 'lucide-react';
 import type { PropertyRecord } from '@/data/properties';
 
 export default function RealEstatePage({ featuredProperties }: { featuredProperties: PropertyRecord[] }) {
+  const [activeServiceTab, setActiveServiceTab] = useState<'properties' | 'construction'>('properties');
+
   const heroSlides = [
     {
       image: '/images/property-inspection-hero.webp',
@@ -44,71 +47,117 @@ export default function RealEstatePage({ featuredProperties }: { featuredPropert
     <div className="min-h-screen bg-background">
       <CinematicHero slides={heroSlides} autoPlayInterval={7000} />
 
-      <section className="py-24 px-6 lg:px-8 bg-muted/50">
+      <section className="py-20 px-6 lg:px-8 bg-muted/50">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="text-center mb-8"
           >
-            <h2 className="text-4xl md:text-5xl font-light text-foreground mb-4">Featured Properties</h2>
+            <h2 className="text-4xl md:text-5xl font-light text-foreground mb-4">
+              {activeServiceTab === 'properties' ? 'Featured Properties' : 'Construction Services'}
+            </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Handpicked luxury estates from our premium collection
+              {activeServiceTab === 'properties'
+                ? 'Handpicked luxury estates from our premium collection'
+                : 'Plan and deliver your next residential or commercial development with Charis.'}
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProperties.map((property, index) => (
-              <motion.div
-                key={property.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-              >
-                <PropertyCard
-                  image={property.image}
-                  title={property.title}
-                  location={property.location}
-                  price={property.price}
-                  beds={property.beds}
-                  baths={property.baths}
-                  sqm={property.sqm}
-                  type={property.type}
-                  slug={property.slug}
-                />
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center mt-12 flex flex-col sm:flex-row items-center justify-center gap-3"
-          >
-            <Link
-                  href="/properties"
-              className="inline-flex items-center px-8 py-4 bg-primary text-primary-foreground text-sm font-medium rounded-full hover:bg-primary/90 transition-colors shadow-md shadow-primary/15"
+          <div className="mx-auto mb-10 flex w-fit rounded-2xl border border-border bg-white p-1.5 shadow-sm" role="group" aria-label="Real estate services">
+            <button
+              type="button"
+              aria-pressed={activeServiceTab === 'properties'}
+              onClick={() => setActiveServiceTab('properties')}
+              className={`rounded-xl px-6 py-3 text-sm font-medium transition-colors sm:min-w-40 ${
+                activeServiceTab === 'properties'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-foreground hover:bg-muted'
+              }`}
             >
-              View All Properties
-              <ArrowRight size={18} className="ml-2" />
-            </Link>
-            <Link
-              href="/register?role=agent"
-              className="inline-flex items-center px-8 py-4 bg-card text-foreground text-sm font-medium rounded-full border border-border hover:bg-muted transition-colors"
-            >
-              Become Agent
-            </Link>
-            <Link
-              href="/real-estate/construction"
-              className="inline-flex items-center px-8 py-4 bg-card text-foreground text-sm font-medium rounded-full border border-border hover:bg-muted transition-colors"
+              Properties
+            </button>
+            <button
+              type="button"
+              aria-pressed={activeServiceTab === 'construction'}
+              onClick={() => setActiveServiceTab('construction')}
+              className={`rounded-xl px-6 py-3 text-sm font-medium transition-colors sm:min-w-40 ${
+                activeServiceTab === 'construction'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-foreground hover:bg-muted'
+              }`}
             >
               Construction Services
-            </Link>
-          </motion.div>
+            </button>
+          </div>
+
+          {activeServiceTab === 'properties' ? (
+            <>
+              {featuredProperties.length > 0 ? (
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                  {featuredProperties.slice(0, 3).map((property, index) => (
+                    <motion.div
+                      key={property.id}
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: index * 0.1 }}
+                    >
+                      <PropertyCard
+                        image={property.image}
+                        title={property.title}
+                        location={property.location}
+                        price={property.price}
+                        beds={property.beds}
+                        baths={property.baths}
+                        sqm={property.sqm}
+                        type={property.type}
+                        slug={property.slug}
+                      />
+                    </motion.div>
+                  ))}
+                </div>
+              ) : (
+                <p className="rounded-2xl border border-border bg-white px-6 py-10 text-center text-muted-foreground">
+                  Featured properties will appear here soon. Browse all listings to see what is available.
+                </p>
+              )}
+              <div className="mt-8 text-center">
+                <Link
+                  href="/properties"
+                  className="inline-flex items-center rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-md shadow-primary/15 transition-colors hover:bg-primary/90"
+                >
+                  View All Properties <ArrowRight size={18} className="ml-2" />
+                </Link>
+              </div>
+            </>
+          ) : (
+            <div className="grid overflow-hidden rounded-3xl border border-border bg-white shadow-sm md:grid-cols-2">
+              <div className="relative min-h-64 md:min-h-[25rem]">
+                <Image
+                  src="/images/construction-hero-bk.jpg"
+                  alt="Charis construction and development project"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-14">
+                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Built with Charis</p>
+                <h3 className="mt-3 text-3xl font-light text-foreground sm:text-4xl">From land to lasting spaces</h3>
+                <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
+                  Get support with construction planning, design, and project delivery for residential and commercial developments.
+                </p>
+                <Link
+                  href="/real-estate/construction"
+                  className="mt-7 inline-flex items-center rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-md shadow-primary/15 transition-colors hover:bg-primary/90"
+                >
+                  Explore Construction Services <ArrowRight size={18} className="ml-2" />
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

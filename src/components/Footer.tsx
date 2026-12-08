@@ -77,6 +77,9 @@ export default function Footer() {
             <Link href="/about" className="transition-colors hover:text-primary">
               About Charis
             </Link>
+            <Link href="/register?role=agent" className="transition-colors hover:text-primary">
+              Become an Agent
+            </Link>
             <Link href="/contact" className="transition-colors hover:text-primary">
               Help
             </Link>
