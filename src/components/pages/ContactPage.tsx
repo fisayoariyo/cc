@@ -171,7 +171,7 @@ export default function ContactPage() {
                     <div>
                       <h3 className="font-medium text-foreground mb-1">Phone</h3>
                       <a href="tel:+2340000000000" className="text-muted-foreground transition-colors hover:text-primary">
-                        +234 810 584 4946
+                        +234 903 732 8949
                       </a>
                     </div>
                   </div>
@@ -196,9 +196,9 @@ export default function ContactPage() {
                       <p className="text-muted-foreground">
                         Monday - Friday: 9:00 AM - 6:00 PM
                         <br />
-                        Saturday: 10:00 AM - 4:00 PM
+                        Saturday: Available virtually.
                         <br />
-                        Sunday: Closed
+                        Sunday: Available virtually.
                       </p>
                     </div>
                   </div>

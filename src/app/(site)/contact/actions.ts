@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createNotificationsForAdmins } from '@/lib/supabase/notifications';
-import { sendInquiryNotification } from '@/lib/email/resend';
+import { sendInquiryConfirmation, sendInquiryNotification } from '@/lib/email/resend';
 
 export type InquirySubmitState = { error: string } | { success: true } | null;
 
@@ -73,6 +73,17 @@ export async function submitInquiry(
     });
   } catch (error) {
     console.error('submitInquiry Resend notification', error);
+  }
+
+  try {
+    await sendInquiryConfirmation({
+      inquiryId: inquiryRow.id,
+      fullName: full_name,
+      email,
+      inquiryType: inquiry_type,
+    });
+  } catch (error) {
+    console.error('submitInquiry Resend confirmation', error);
   }
 
   await createNotificationsForAdmins(

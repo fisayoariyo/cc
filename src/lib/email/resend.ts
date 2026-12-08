@@ -65,3 +65,44 @@ export async function sendInquiryNotification(input: {
 
   console.info('Inquiry email sent through Resend:', data?.id);
 }
+
+export async function sendInquiryConfirmation(input: {
+  inquiryId: string;
+  fullName: string;
+  email: string;
+  inquiryType: string;
+}) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error('Inquiry confirmation email not sent: RESEND_API_KEY is not configured.');
+    return;
+  }
+
+  const from = process.env.INQUIRY_FROM_EMAIL ??
+    'Charis Consult <support@dotcharisconsult.com>';
+  const resend = new Resend(apiKey);
+  const { data, error } = await resend.emails.send(
+    {
+      from,
+      to: [input.email],
+      subject: 'We received your inquiry',
+      text: [
+        `Hello ${input.fullName},`,
+        '',
+        'Thank you for contacting Charis Consult. We have received your inquiry and our team will be in touch soon.',
+        '',
+        `Inquiry type: ${input.inquiryType}`,
+        '',
+        'Charis Consult',
+      ].join('\n'),
+    },
+    { idempotencyKey: `website-inquiry-confirmation/${input.inquiryId}` },
+  );
+
+  if (error) {
+    console.error('Inquiry confirmation email send failed:', error.message);
+    return;
+  }
+
+  console.info('Inquiry confirmation email sent through Resend:', data?.id);
+}
