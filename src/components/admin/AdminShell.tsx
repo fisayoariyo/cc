@@ -36,11 +36,13 @@ function AdminSidebar({
   pathname,
   fullName,
   photoUrl,
+  newInquiryCount,
   onNavigate,
 }: {
   pathname: string;
   fullName?: string | null;
   photoUrl?: string | null;
+  newInquiryCount: number;
   onNavigate?: () => void;
 }) {
   return (
@@ -50,14 +52,18 @@ function AdminSidebar({
       </div>
 
       <nav className="space-y-2">
-        {ALL_NAV_ITEMS.map((item) => (
-          <DashboardSidebarLink
-            key={item.href}
-            item={item}
-            active={isNavItemActive(pathname, item)}
-            onNavigate={onNavigate}
-          />
-        ))}
+        {ALL_NAV_ITEMS.map((item) => {
+          const itemWithBadge =
+            item.href === '/admin/inquiries' ? { ...item, badge: newInquiryCount } : item;
+          return (
+            <DashboardSidebarLink
+              key={itemWithBadge.href}
+              item={itemWithBadge}
+              active={isNavItemActive(pathname, itemWithBadge)}
+              onNavigate={onNavigate}
+            />
+          );
+        })}
       </nav>
 
       <DashboardSidebarAccountMenu
@@ -79,10 +85,12 @@ export default function AdminShell({
   children,
   fullName,
   photoUrl,
+  newInquiryCount,
 }: {
   children: React.ReactNode;
   fullName?: string | null;
   photoUrl?: string | null;
+  newInquiryCount: number;
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -95,6 +103,11 @@ export default function AdminShell({
     }
     router.prefetch('/admin/listings/new');
     router.prefetch('/admin/success-stories/new');
+  }, [router]);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => router.refresh(), 30_000);
+    return () => window.clearInterval(intervalId);
   }, [router]);
 
   return (
@@ -114,7 +127,12 @@ export default function AdminShell({
       <div className="hidden h-screen overflow-hidden bg-[#fbfafc] lg:block">
         <div className="grid h-screen lg:grid-cols-[295px_minmax(0,1fr)]">
           <aside className="overflow-y-auto border-r border-[#ece8f2] bg-white px-4 py-5">
-            <AdminSidebar pathname={pathname} fullName={fullName} photoUrl={photoUrl} />
+            <AdminSidebar
+              pathname={pathname}
+              fullName={fullName}
+              photoUrl={photoUrl}
+              newInquiryCount={newInquiryCount}
+            />
           </aside>
 
           <div className="flex h-full min-h-0 min-w-0 flex-col">

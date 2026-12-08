@@ -326,6 +326,22 @@ export async function getAllInquiriesForAdmin(): Promise<InquiryRow[]> {
   return (data ?? []) as InquiryRow[];
 }
 
+export async function getNewInquiriesCountForAdmin(): Promise<number> {
+  const supabase = await createClient();
+  if (!supabase) return 0;
+
+  const { count, error } = await supabase
+    .from('inquiries')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'new');
+  if (error) {
+    console.error('getNewInquiriesCountForAdmin', error.message);
+    return 0;
+  }
+
+  return count ?? 0;
+}
+
 export async function getSupportTicketsForAdmin(): Promise<AgentSupportTicketWithAgent[]> {
   const supabase = await createClient();
   if (!supabase) return [];
