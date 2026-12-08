@@ -17,28 +17,25 @@ const NAV_OFFSET_PX = 80;
 function createHorizontalScroll(
   pinSection: HTMLElement,
   track: HTMLElement,
-  start: string,
 ) {
-  const tween = gsap.to(track, {
-    x: () => {
-      const amount = track.scrollWidth - window.innerWidth;
-      return amount > 0 ? -amount : 0;
-    },
-    ease: 'none',
+  const travel = () => Math.max(0, track.offsetWidth - pinSection.clientWidth);
+  const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: pinSection,
-      start,
-      end: () => `+=${Math.max(track.scrollWidth - window.innerWidth, window.innerHeight)}`,
+      start: `top top+=${NAV_OFFSET_PX}`,
+      end: () => `+=${Math.max(travel(), 1) / 0.94}`,
       pin: true,
-      scrub: 1,
-      anticipatePin: 1,
+      scrub: true,
       invalidateOnRefresh: true,
     },
   });
+  timeline.to(track, { x: () => -travel(), duration: 0.94, ease: 'none' });
+  // Keep the final card in place for the last part of the pinned scroll.
+  timeline.to({}, { duration: 0.06 });
 
   return () => {
-    tween.scrollTrigger?.kill();
-    tween.kill();
+    timeline.scrollTrigger?.kill();
+    timeline.kill();
     gsap.set(track, { clearProps: 'transform' });
   };
 }
@@ -53,15 +50,7 @@ export function AboutTeamGallery() {
       const track = trackRef.current;
       if (!pinSection || !track) return;
 
-      charisMatchMedia(pinSection, () => {
-        const mm = gsap.matchMedia();
-
-        mm.add('(max-width: 1023px)', () =>
-          createHorizontalScroll(pinSection, track, `top top+=${NAV_OFFSET_PX}`),
-        );
-
-        mm.add('(min-width: 1024px)', () => createHorizontalScroll(pinSection, track, 'top top'));
-      });
+      charisMatchMedia(pinSection, () => createHorizontalScroll(pinSection, track));
     },
     { scope: pinRef },
   );
@@ -80,11 +69,11 @@ export function AboutTeamGallery() {
         </div>
       </section>
 
-      <section ref={pinRef} className="relative overflow-hidden bg-[#FEFAF4]">
+      <section ref={pinRef} className="relative overflow-hidden bg-[#FEFAF4] motion-reduce:overflow-x-auto">
         <div
           className={cn(
-            'flex min-h-[calc(100dvh-5rem)] items-start gap-5 px-5 pb-8 pt-3',
-            'lg:min-h-screen lg:items-center lg:gap-8 lg:px-8 lg:pb-0 lg:pt-0',
+            'flex w-max min-h-[calc(100dvh-5rem)] items-start gap-5 pl-5 pr-8 pb-8 pt-3',
+            'lg:items-center lg:gap-8 lg:pl-8 lg:pr-12 lg:pb-0 lg:pt-0',
           )}
           ref={trackRef}
           data-chapter-content
@@ -101,8 +90,6 @@ export function AboutTeamGallery() {
           {ABOUT_TEAM_MEMBERS.map((member) => (
             <AboutTeamMemberCard key={member.id} member={member} />
           ))}
-
-          <div className="w-5 shrink-0 lg:w-8" aria-hidden />
         </div>
       </section>
     </div>

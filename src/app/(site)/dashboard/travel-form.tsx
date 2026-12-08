@@ -143,7 +143,7 @@ export function TravelApplicationForm({
                       type="button"
                       onClick={() => setTripStyle(selected ? '' : style)}
                       className={cn(
-                        'rounded-full border px-3.5 py-2 text-sm font-medium transition',
+                        'rounded-xl border px-3.5 py-2 text-sm font-medium transition',
                         selected
                           ? 'border-[#2E134D] bg-[#2E134D] text-white'
                           : 'border-[#ece8f2] bg-white text-[#3F4A44] hover:border-[#2E134D]/35',

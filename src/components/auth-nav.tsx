@@ -117,7 +117,7 @@ export function AuthNav({
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <Link
             href="/contact"
-            className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-medium rounded-full hover:bg-primary/90 transition-colors"
+            className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-medium rounded-xl hover:bg-primary/90 transition-colors"
           >
             Contact Us
           </Link>
@@ -229,7 +229,7 @@ export function AuthNavMobile({
         </Link>
         <Link
           href="/contact"
-          className="block w-full text-center px-6 py-2.5 bg-primary text-primary-foreground text-sm font-medium rounded-full"
+          className="block w-full text-center px-6 py-2.5 bg-primary text-primary-foreground text-sm font-medium rounded-xl"
           onClick={onNavigate}
         >
           Contact Us

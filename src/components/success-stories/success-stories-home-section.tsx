@@ -28,7 +28,7 @@ export function SuccessStoriesHomeSection({
 
           <Link
             href="/success-stories"
-            className="inline-flex items-center gap-2 rounded-full bg-[#c88a2d] px-5 py-3 text-sm font-medium text-white hover:bg-[#b67b25]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#c88a2d] px-5 py-3 text-sm font-medium text-white hover:bg-[#b67b25]"
           >
             See all success stories
             <ArrowRight className="h-4 w-4" />

@@ -95,7 +95,7 @@ export function CompanyPhotoGallery() {
                 setCategory(item);
                 setActiveIndex(null);
               }}
-              className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+              className={`shrink-0 rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                 category === item
                   ? 'border-[#1f2a24] bg-[#1f2a24] text-white'
                   : 'border-[#d8d4ca] bg-white text-[#343a35] hover:border-[#9a9589] hover:bg-[#f0eee8]'
@@ -180,7 +180,7 @@ export function CompanyPhotoGallery() {
             type="button"
             onClick={() => setActiveIndex(null)}
             aria-label="Close photo viewer"
-            className="absolute right-4 top-4 z-10 rounded-full border border-white/20 bg-white/10 p-3 text-white hover:bg-white/20"
+            className="absolute right-4 top-4 z-10 rounded-xl border border-white/20 bg-white/10 p-3 text-white hover:bg-white/20"
           >
             <X size={22} />
           </button>
@@ -188,7 +188,7 @@ export function CompanyPhotoGallery() {
             type="button"
             onClick={(event) => { event.stopPropagation(); movePhoto(-1); }}
             aria-label="Previous photo"
-            className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-white/10 p-3 text-white hover:bg-white/20 sm:left-6"
+            className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-xl border border-white/20 bg-white/10 p-3 text-white hover:bg-white/20 sm:left-6"
           >
             <ChevronLeft size={26} />
           </button>
@@ -213,7 +213,7 @@ export function CompanyPhotoGallery() {
             type="button"
             onClick={(event) => { event.stopPropagation(); movePhoto(1); }}
             aria-label="Next photo"
-            className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-white/10 p-3 text-white hover:bg-white/20 sm:right-6"
+            className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-xl border border-white/20 bg-white/10 p-3 text-white hover:bg-white/20 sm:right-6"
           >
             <ChevronRight size={26} />
           </button>

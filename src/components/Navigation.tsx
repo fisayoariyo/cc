@@ -56,7 +56,7 @@ const routesToPrefetch = ['/', '/real-estate', '/travel', '/about', '/contact'];
   ];
 
   /** Full-bleed media heroes need light nav text. */
-const navOnDarkImage = !isScrolled && ['/', '/real-estate', '/travel', '/real-estate/construction'].includes(pathname);
+const navOnDarkImage = !isScrolled && ['/', '/real-estate', '/travel', '/about', '/real-estate/construction'].includes(pathname);
   const isActivePath = (path: string) => pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
 
   return (

@@ -51,7 +51,7 @@ export default async function SuccessStoriesPage({
           <div className="flex flex-wrap gap-2">
             <Link
               href="/success-stories"
-              className={`rounded-full px-4 py-2 text-sm font-medium ${
+              className={`rounded-xl px-4 py-2 text-sm font-medium ${
                 activeService === 'all'
                   ? 'bg-[#4b2e6f] text-white'
                   : 'border border-[#d7c8eb] bg-white text-[#4b2e6f]'
@@ -63,7 +63,7 @@ export default async function SuccessStoriesPage({
               <Link
                 key={option.value}
                 href={`/success-stories?service=${option.value}`}
-                className={`rounded-full px-4 py-2 text-sm font-medium ${
+                className={`rounded-xl px-4 py-2 text-sm font-medium ${
                   activeService === option.value
                     ? 'bg-[#4b2e6f] text-white'
                     : 'border border-[#d7c8eb] bg-white text-[#4b2e6f]'
@@ -117,7 +117,7 @@ export default async function SuccessStoriesPage({
                 ) : null}
                 <Link
                   href={`/success-stories/${heroStory.slug}`}
-                  className="inline-flex rounded-full bg-[#c88a2d] px-5 py-3 text-sm font-medium text-white hover:bg-[#b67b25]"
+                  className="inline-flex rounded-xl bg-[#c88a2d] px-5 py-3 text-sm font-medium text-white hover:bg-[#b67b25]"
                 >
                   Read full story
                 </Link>

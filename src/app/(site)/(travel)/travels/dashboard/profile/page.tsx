@@ -57,7 +57,7 @@ export default async function TravelProfilePage() {
         </p>
         <Link
           href="/contact"
-          className="mt-3 inline-flex rounded-full bg-[#c88a2d] px-4 py-2 text-[15px] font-medium text-white hover:bg-[#b67b25]"
+          className="mt-3 inline-flex rounded-xl bg-[#c88a2d] px-4 py-2 text-[15px] font-medium text-white hover:bg-[#b67b25]"
         >
           Contact support
         </Link>

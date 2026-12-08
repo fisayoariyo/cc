@@ -61,13 +61,13 @@ export function SegmentError({
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center justify-center rounded-full bg-[#E88A5F] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-xl bg-[#E88A5F] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
             Try again
           </button>
           <Link
             href={homeHref}
-            className="inline-flex items-center justify-center rounded-full border border-[#F0EDE6] bg-white px-6 py-2.5 text-sm font-semibold text-[#1F2A24] transition-colors hover:bg-[#FEFAF4]"
+            className="inline-flex items-center justify-center rounded-xl border border-[#F0EDE6] bg-white px-6 py-2.5 text-sm font-semibold text-[#1F2A24] transition-colors hover:bg-[#FEFAF4]"
           >
             {homeLabel}
           </Link>

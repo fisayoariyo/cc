@@ -37,7 +37,7 @@ export default function TermsPage() {
             <p>
               For a full legal version or clarification about any term, reach out through the contact page.
             </p>
-            <Link href="/contact" className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground">
+            <Link href="/contact" className="inline-flex rounded-xl bg-primary px-5 py-2.5 text-sm text-primary-foreground">
               Contact us
             </Link>
           </section>

@@ -143,9 +143,9 @@ export default function HomePage({
             >
               <Link href="/contact">
                 <motion.span
-                  whileHover={{ scale: 1.03, backgroundColor: '#e48915' }}
+                  whileHover={{ backgroundColor: '#f39a1d' }}
                   whileTap={{ scale: 0.95 }}
-                  className="group inline-flex cursor-pointer items-center rounded-full bg-[#f39a1d] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(243,154,29,0.26)] transition-[transform,box-shadow,background-color] duration-150 ease-out"
+                  className="group inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#c26324] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(194,99,36,0.24)] transition-colors duration-150 ease-out sm:w-[15rem]"
                 >
                   Book a consultation
                   <ArrowRight size={16} className="ml-2 transition-transform group-hover:translate-x-1.5" />
@@ -153,10 +153,9 @@ export default function HomePage({
               </Link>
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={scrollToServices}
-                className="inline-flex cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/14 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm"
+                className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl border border-white/25 bg-white/14 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-150 hover:border-[#c26324] hover:bg-[#c26324] sm:w-[15rem]"
               >
                 Explore our services
               </motion.button>
@@ -180,8 +179,8 @@ export default function HomePage({
       </motion.section>
 
       {/* Services Grid */}
-      <section id="services" className="scroll-mt-24 py-20 md:py-32 px-6 lg:px-8 bg-background">
-        <div className="max-w-7xl mx-auto">
+      <section id="services" className="scroll-mt-24 bg-background px-5 py-16 sm:px-8 md:py-24 lg:px-12 xl:px-16">
+        <div className="mx-auto max-w-[1440px]">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -190,143 +189,85 @@ export default function HomePage({
             className="text-center mb-12 md:mb-20"
           >
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-medium text-foreground mb-4 md:mb-6">
-              Three Services, One Partner
+              Four Services, One Partner
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
               Everything you need under one roof
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <Link href="/real-estate">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                whileHover={{ scale: 1.02 }}
-                className="group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[#fff5eb] to-[#ffe8d4] p-8 lg:p-12 lg:h-96 cursor-pointer shadow-sm"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ duration: 0.4 }}
-                  className="absolute -right-10 -top-10 w-40 h-40 rounded-full blur-3xl opacity-60 bg-primary/25"
-                />
-                <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-                  <Building2 size={28} className="text-primary" />
-                </div>
-                <h3 className="text-3xl lg:text-4xl font-medium text-foreground mb-4">Real Estate</h3>
-                <p className="text-foreground/85 text-lg mb-6">
-                  Premium properties across Nigeria. Buy, sell, rent, or invest with confidence.
-                </p>
-                <ul className="space-y-3 text-muted-foreground">
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-primary rounded-full mr-3" />
-                    Residential & Commercial
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-primary rounded-full mr-3" />
-                    Verified Listings
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-primary rounded-full mr-3" />
-                    Expert Guidance
-                  </li>
-                </ul>
-                <motion.div whileHover={{ x: 10 }} className="absolute bottom-12 right-12">
-                  <ArrowRight size={32} className="text-primary" />
-                </motion.div>
-              </motion.div>
-            </Link>
-
-              <Link href="/travel">
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                whileHover={{ scale: 1.02 }}
-                className="group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[#e8f6f1] to-[#d4ebe3] p-8 lg:p-12 lg:h-96 cursor-pointer shadow-sm"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.1, rotate: -5 }}
-                  transition={{ duration: 0.4 }}
-                  className="absolute -left-10 -bottom-10 w-40 h-40 bg-brand-trust/25 rounded-full blur-3xl opacity-70"
-                />
-                <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-trust/10">
-                  <Plane size={28} className="text-brand-trust" />
-                </div>
-                <h3 className="text-3xl lg:text-4xl font-medium text-foreground mb-4">Travel & Mobility</h3>
-                <p className="text-foreground/85 text-lg mb-6">
-                  International travel, visa advisory, education, and relocation services.
-                </p>
-                <ul className="space-y-3 text-muted-foreground">
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-brand-trust rounded-full mr-3" />
-                    Educational Pathways
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-brand-trust rounded-full mr-3" />
-                    Work & Immigration
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-brand-trust rounded-full mr-3" />
-                    Tourism Planning
-                  </li>
-                </ul>
-                <motion.div whileHover={{ x: 10 }} className="absolute bottom-12 right-12">
-                  <ArrowRight size={32} className="text-brand-trust" />
-                </motion.div>
-              </motion.div>
-            </Link>
-
-            <Link
-              href="/real-estate/construction"
-              className="lg:col-span-2"
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                whileHover={{ scale: 1.02 }}
-                className="group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[#f0faf5] via-card to-[#fff8f0] p-8 lg:p-12 cursor-pointer shadow-sm"
-              >
-              <div className="flex flex-col md:flex-row items-start justify-between">
-                <div className="max-w-2xl">
-                  <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-                    <Hammer size={28} className="text-primary" />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-4">
+            {[
+              {
+                title: 'Real Estate',
+                description: 'Find a home, invest in land, or sell with guidance from our property team.',
+                href: '/real-estate',
+                image: '/images/property-inspection-hero.webp',
+                icon: Building2,
+                action: 'Explore properties',
+                imageAlt: 'Property inspection in progress',
+              },
+              {
+                title: 'Travel & Mobility',
+                description: 'Plan your next move with support for visas, education, travel, and relocation.',
+                href: '/travel',
+                image: '/images/travel-auth-hero.webp',
+                icon: Plane,
+                action: 'Explore travel services',
+                imageAlt: 'Travel and mobility services',
+              },
+              {
+                title: 'Construction',
+                description: 'Take a project from idea to build with design, advisory, and project support.',
+                href: '/real-estate/construction',
+                image: '/images/construction-hero-bk.jpg',
+                icon: Hammer,
+                action: 'Explore construction',
+                imageAlt: 'Construction project',
+              },
+              {
+                title: 'Interior Design',
+                description: 'Shape welcoming, functional spaces with thoughtful interior design support.',
+                href: '/contact?service=interior-design',
+                image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80',
+                icon: Building2,
+                action: 'Discuss interior design',
+                imageAlt: 'Warm, contemporary living room interior',
+              },
+            ].map((service, index) => (
+              <Link key={service.title} href={service.href} className="group block h-full rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4">
+                <motion.article
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: index * 0.1 }}
+                  whileHover={{ y: -5 }}
+                  className="relative flex h-full min-h-[27rem] flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-shadow duration-300 group-hover:shadow-xl"
+                >
+                  <div className="relative h-52 overflow-hidden sm:h-60">
+                    <Image
+                      src={service.image}
+                      alt={service.imageAlt}
+                      fill
+                      sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07192f]/65 via-[#07192f]/10 to-transparent" />
+                    <div className="absolute bottom-4 left-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/95 text-primary shadow-md">
+                      <service.icon size={24} aria-hidden="true" />
+                    </div>
                   </div>
-                  <h3 className="text-3xl lg:text-4xl font-medium text-foreground mb-4">Construction</h3>
-                  <p className="text-muted-foreground text-lg mb-6">
-                    Full construction project management and design-build advisory. From land to luxury.
-                  </p>
-                  <ul className="grid grid-cols-2 gap-3 text-muted-foreground">
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 bg-primary rounded-full mr-3" />
-                      Residential Builds
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 bg-primary rounded-full mr-3" />
-                      Commercial Projects
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 bg-primary rounded-full mr-3" />
-                      Design Advisory
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-2 h-2 bg-primary rounded-full mr-3" />
-                      Project Management
-                    </li>
-                  </ul>
-                </div>
-                <motion.div whileHover={{ x: 10 }} className="mt-8 md:mt-0">
-                  <ArrowRight size={40} className="text-primary" />
-                </motion.div>
-              </div>
-              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
-              </motion.div>
-            </Link>
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <h3 className="mb-3 text-2xl font-semibold text-foreground">{service.title}</h3>
+                    <p className="mb-7 text-base leading-relaxed text-muted-foreground">{service.description}</p>
+                    <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                      {service.action}
+                      <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                  </div>
+                </motion.article>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -384,9 +325,9 @@ export default function HomePage({
             </p>
             <Link href="/contact">
               <motion.span
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ backgroundColor: '#c26324' }}
                 whileTap={{ scale: 0.95 }}
-                className="px-12 py-5 bg-primary text-primary-foreground text-base font-medium rounded-full hover:bg-primary/90 transition-colors inline-flex items-center shadow-md shadow-primary/20 cursor-pointer"
+                className="inline-flex cursor-pointer items-center rounded-xl bg-[#c26324] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(194,99,36,0.24)] transition-colors duration-150 ease-out"
               >
                 Get Started Today
                 <ArrowRight size={20} className="ml-2" />

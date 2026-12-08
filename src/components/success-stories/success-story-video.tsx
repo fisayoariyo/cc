@@ -49,7 +49,7 @@ export function SuccessStoryVideo({
       href={url}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex rounded-full border border-[#d7c8eb] bg-[#f7f3fb] px-4 py-2 text-sm font-medium text-[#4b2e6f] hover:bg-[#efe8f7]"
+      className="inline-flex rounded-xl border border-[#d7c8eb] bg-[#f7f3fb] px-4 py-2 text-sm font-medium text-[#4b2e6f] hover:bg-[#efe8f7]"
     >
       Open video
     </a>

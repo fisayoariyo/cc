@@ -67,7 +67,7 @@ export function ReportedIssuesTable({ tickets }: { tickets: AgentSupportTicketWi
         </div>
         <button
           type="button"
-          className="h-11 shrink-0 rounded-full bg-[#4b2e6f] px-6 text-sm font-semibold text-white hover:bg-[#3d245c]"
+          className="h-11 shrink-0 rounded-xl bg-[#4b2e6f] px-6 text-sm font-semibold text-white hover:bg-[#3d245c]"
           onClick={() => setVisibleCount(PAGE_SIZE)}
         >
           Search

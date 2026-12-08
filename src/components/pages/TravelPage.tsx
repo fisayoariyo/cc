@@ -32,42 +32,48 @@ export default function TravelPage() {
       icon: GraduationCap,
       title: 'Educational Advancements',
       description: 'Study abroad pathways, school selection, and student visa support',
-      color: 'from-sky-400/90 to-cyan-500/90',
+      action: 'Explore study options',
+      color: 'bg-primary/10 text-primary',
       features: ['University Placement', 'Student Visas', 'Scholarship Guidance'],
     },
     {
       icon: Briefcase,
       title: 'Work & Immigration',
       description: 'Professional migration, work permits, and permanent residency',
-      color: 'from-violet-400/90 to-fuchsia-500/80',
+      action: 'Explore work pathways',
+      color: 'bg-primary/10 text-primary',
       features: ['Work Permits', 'PR Applications', 'Job Placement'],
     },
     {
       icon: Plane,
       title: 'Tourism & Travel',
       description: 'Complete travel planning, itineraries, and booking services',
-      color: 'from-primary to-orange-400/90',
+      action: 'Plan a trip',
+      color: 'bg-primary/10 text-primary',
       features: ['Custom Itineraries', 'Flight Booking', 'Hotel Reservations'],
     },
     {
       icon: Globe,
       title: 'Visa Advisory',
       description: 'Expert visa guidance for all destinations and purposes',
-      color: 'from-emerald-400/90 to-brand-trust',
+      action: 'Get visa guidance',
+      color: 'bg-primary/10 text-primary',
       features: ['Document Review', 'Application Support', 'Interview Prep'],
     },
     {
       icon: HomeIcon,
       title: 'Relocation Services',
       description: 'End-to-end support for permanent moves and specialized travel',
-      color: 'from-rose-400/85 to-orange-400/80',
+      action: 'Plan your move',
+      color: 'bg-primary/10 text-primary',
       features: ['Housing Assistance', 'Logistics Support', 'Settlement Help'],
     },
     {
       icon: Users,
       title: 'Flight Reservations',
       description: 'Competitive rates and personalized ticketing services',
-      color: 'from-indigo-400/85 to-sky-500/85',
+      action: 'Request flight options',
+      color: 'bg-primary/10 text-primary',
       features: ['Best Prices', 'Flexible Options', 'Group Bookings'],
     },
   ];
@@ -99,13 +105,13 @@ export default function TravelPage() {
     <div className="min-h-screen bg-background">
       <CinematicHero slides={heroSlides} autoPlayInterval={8000} />
 
-      <section id="services" className="py-24 px-6 lg:px-8 bg-background">
+      <section id="services" className="bg-background px-5 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="mb-9 text-center sm:mb-10"
           >
             <h2 className="text-4xl md:text-5xl font-light text-foreground mb-4">
               Comprehensive Travel Services
@@ -115,7 +121,7 @@ export default function TravelPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
             {services.map((service, index) => (
               <motion.div
                 key={service.title}
@@ -123,17 +129,17 @@ export default function TravelPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className="group bg-card rounded-2xl p-8 shadow-sm hover:shadow-md transition-all duration-500 border border-border"
+                whileHover={{ y: -4 }}
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-7 lg:p-8"
               >
                 <div
-                  className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md`}
+                  className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${service.color} transition-colors duration-150 group-hover:bg-primary group-hover:text-primary-foreground sm:mb-6 sm:h-14 sm:w-14`}
                 >
-                  <service.icon size={32} className="text-white" />
+                  <service.icon size={26} />
                 </div>
                 <h3 className="text-2xl font-medium text-foreground mb-3">{service.title}</h3>
-                <p className="text-muted-foreground mb-6">{service.description}</p>
-                <ul className="space-y-2">
+                <p className="mb-5 text-sm leading-relaxed text-muted-foreground sm:mb-6 sm:text-base">{service.description}</p>
+                <ul className="mb-6 space-y-2 sm:mb-7">
                   {service.features.map((feature) => (
                     <li key={feature} className="flex items-center text-sm text-muted-foreground">
                       <div className="w-1.5 h-1.5 bg-primary/60 rounded-full mr-3" />
@@ -141,22 +147,25 @@ export default function TravelPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8 flex flex-col gap-2 border-t border-border/70 pt-6 sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="mt-auto flex flex-col gap-3 border-t border-border/70 pt-5">
                   <Link
                     href={TRAVEL_CLIENT_REGISTER}
-                    className="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto sm:min-w-[140px]"
+                    className="group/action inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   >
-                    Apply Now
-                  </Link>
-                  <Link
-                    href={TRAVEL_CLIENT_LOGIN}
-                    className="inline-flex w-full items-center justify-center rounded-full border border-border bg-background px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted sm:w-auto sm:min-w-[140px]"
-                  >
-                    Sign in
+                    {service.action}
+                    <span aria-hidden className="transition-transform duration-150 group-hover/action:translate-x-1">→</span>
                   </Link>
                 </div>
               </motion.div>
             ))}
+          </div>
+          <div className="mt-6 text-center sm:mt-8">
+            <Link
+              href={TRAVEL_CLIENT_LOGIN}
+              className="inline-flex min-h-10 items-center justify-center rounded-xl border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-primary/40 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              Already have an account? Sign in
+            </Link>
           </div>
         </div>
       </section>

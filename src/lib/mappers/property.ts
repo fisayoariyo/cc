@@ -23,9 +23,9 @@ export function propertyRowToRecord(row: PropertyRow): PropertyRecord {
     title: row.title,
     location: row.location,
     price: formatNaira(row.price),
-    beds: 0,
-    baths: 0,
-    sqm: 0,
+    beds: row.bedrooms ?? 0,
+    baths: row.bathrooms ?? 0,
+    sqm: row.size_sqm ?? 0,
     type: row.category ?? 'Buy',
     propertyType:
       row.property_type === 'commercial' || row.property_type === 'residential'

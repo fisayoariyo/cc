@@ -115,7 +115,7 @@ export default function CinematicHero({ slides, autoPlayInterval = 6000 }: Cinem
                 transition={{ duration: 1, delay: 1.5 }}
                 whileHover={{ scale: 1.05, backgroundColor: 'rgba(232, 138, 95, 1)' }}
                 whileTap={{ scale: 0.95 }}
-                className="mt-10 px-10 py-4 bg-primary text-primary-foreground text-sm font-medium tracking-wider uppercase rounded-full transition-all cursor-pointer"
+                className="mt-10 px-10 py-4 bg-primary text-primary-foreground text-sm font-medium tracking-wider uppercase rounded-xl transition-all cursor-pointer"
                 onClick={() => router.push(slides[currentSlide].ctaHref ?? '/contact')}
               >
                 {slides[currentSlide].cta}

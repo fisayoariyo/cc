@@ -12,13 +12,13 @@ export default function NotFound() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-full bg-[#E88A5F] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-xl bg-[#E88A5F] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
             Back to home
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full border border-[#F0EDE6] bg-white px-6 py-2.5 text-sm font-semibold text-[#1F2A24] transition-colors hover:bg-[#FEFAF4]"
+            className="inline-flex items-center justify-center rounded-xl border border-[#F0EDE6] bg-white px-6 py-2.5 text-sm font-semibold text-[#1F2A24] transition-colors hover:bg-[#FEFAF4]"
           >
             Contact us
           </Link>

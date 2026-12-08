@@ -38,7 +38,7 @@ export default function PrivacyPage() {
               If you need the latest signed legal version or want to ask a privacy question, contact the
               Charis Consult team directly.
             </p>
-            <Link href="/contact" className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground">
+            <Link href="/contact" className="inline-flex rounded-xl bg-primary px-5 py-2.5 text-sm text-primary-foreground">
               Contact us
             </Link>
           </section>

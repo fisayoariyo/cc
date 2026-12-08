@@ -53,6 +53,9 @@ export type PropertyRow = {
   location: string;
   category: PropertyCategory | null;
   property_type: string | null;
+  bedrooms: number;
+  bathrooms: number;
+  size_sqm: number | null;
   images: string[] | null;
   amenities: string[] | null;
   status: PropertyStatus;

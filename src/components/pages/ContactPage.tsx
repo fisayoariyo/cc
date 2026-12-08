@@ -10,6 +10,13 @@ export default function ContactPage() {
   const [state, formAction, isPending] = useActionState<InquirySubmitState, FormData>(submitInquiry, null);
   const [showSuccess, setShowSuccess] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const inquiryTypeRef = useRef<HTMLSelectElement>(null);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('service') === 'interior-design') {
+      inquiryTypeRef.current && (inquiryTypeRef.current.value = 'Interior Design');
+    }
+  }, []);
 
   useEffect(() => {
     if (state && 'success' in state) {
@@ -96,6 +103,7 @@ export default function ContactPage() {
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">Inquiry Type</label>
                   <select
+                    ref={inquiryTypeRef}
                     name="inquiry_type"
                     required
                     className="w-full px-4 py-3 border border-border rounded-xl bg-card focus:outline-none focus:ring-2 focus:ring-primary/40"
@@ -104,6 +112,7 @@ export default function ContactPage() {
                     <option value="Real Estate - Rent">Real Estate - Rent</option>
                     <option value="Real Estate - Sell">Real Estate - Sell</option>
                     <option value="Construction">Construction</option>
+                    <option value="Interior Design">Interior Design</option>
                     <option value="Travel Services">Travel Services</option>
                     <option value="Other">Other</option>
                   </select>

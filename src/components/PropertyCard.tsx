@@ -7,6 +7,7 @@ interface PropertyCardProps {
   title: string;
   location: string;
   price: string;
+  description?: string;
   beds: number;
   baths: number;
   sqm: number;
@@ -20,12 +21,14 @@ export default function PropertyCard({
   title,
   location,
   price,
+  description,
   beds,
   baths,
   sqm,
   type,
   slug,
 }: PropertyCardProps) {
+  const hasSpecifications = beds > 0 || baths > 0 || sqm > 0;
   const inner = (
     <div className="group bg-card rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-500 h-full">
       <div className="relative overflow-hidden h-64">
@@ -52,20 +55,30 @@ export default function PropertyCard({
           <span className="text-sm">{location}</span>
         </div>
 
-        <div className="flex items-center justify-between mb-6 pb-6 border-b border-border">
-          <div className="flex items-center text-muted-foreground text-sm">
-            <Bed size={18} className="mr-1" />
-            <span>{beds}</span>
+        {description && <p className="mb-5 line-clamp-2 text-sm leading-6 text-muted-foreground">{description}</p>}
+
+        {hasSpecifications && (
+          <div className="mb-6 flex items-center justify-between border-b border-border pb-6">
+            {beds > 0 && (
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Bed size={18} className="mr-1" />
+                <span>{beds} beds</span>
+              </div>
+            )}
+            {baths > 0 && (
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Bath size={18} className="mr-1" />
+                <span>{baths} baths</span>
+              </div>
+            )}
+            {sqm > 0 && (
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Square size={18} className="mr-1" />
+                <span>{sqm}m²</span>
+              </div>
+            )}
           </div>
-          <div className="flex items-center text-muted-foreground text-sm">
-            <Bath size={18} className="mr-1" />
-            <span>{baths}</span>
-          </div>
-          <div className="flex items-center text-muted-foreground text-sm">
-            <Square size={18} className="mr-1" />
-            <span>{sqm}m²</span>
-          </div>
-        </div>
+        )}
 
         <div className="flex items-center justify-between">
           <span className="text-2xl font-semibold text-foreground">{price}</span>

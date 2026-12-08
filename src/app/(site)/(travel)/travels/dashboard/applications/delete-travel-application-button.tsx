@@ -33,7 +33,7 @@ export function DeleteTravelApplicationButton({
       <AlertDialogTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-2 rounded-full border border-destructive/20 px-3 py-2 text-sm text-destructive transition-colors hover:bg-destructive/5"
+          className="inline-flex items-center gap-2 rounded-xl border border-destructive/20 px-3 py-2 text-sm text-destructive transition-colors hover:bg-destructive/5"
         >
           <Trash2 className="h-4 w-4" />
           Request deletion

@@ -64,7 +64,7 @@ export function ConstructionNav() {
 
           <a
             href="#contact"
-            className="hidden rounded-full bg-[#E88A5F] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d97a4f] md:inline-flex"
+            className="hidden rounded-xl bg-[#E88A5F] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d97a4f] md:inline-flex"
           >
             Get Estimate
           </a>
@@ -106,7 +106,7 @@ export function ConstructionNav() {
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-4 rounded-full bg-[#E88A5F] px-8 py-3 text-base font-semibold text-white"
+                className="mt-4 rounded-xl bg-[#E88A5F] px-8 py-3 text-base font-semibold text-white"
               >
                 Get Estimate
               </a>

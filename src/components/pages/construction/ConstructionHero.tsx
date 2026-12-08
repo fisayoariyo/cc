@@ -105,7 +105,7 @@ export function ConstructionHero() {
             href={CONSTRUCTION_CONSULTATION_URL}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#E88A5F] px-8 py-4 text-base font-semibold text-white transition hover:bg-[#d97a4f]"
+            className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#E88A5F] px-8 py-4 text-base font-semibold text-white transition hover:bg-[#d97a4f]"
           >
             Get a Free Estimate
             <ArrowUpRight
@@ -115,7 +115,7 @@ export function ConstructionHero() {
           </a>
           <Link
             href="#projects"
-            className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/5 px-8 py-4 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#E88A5F] hover:bg-[#E88A5F] hover:text-white"
+            className="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/5 px-8 py-4 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#E88A5F] hover:bg-[#E88A5F] hover:text-white"
           >
             View Projects
           </Link>

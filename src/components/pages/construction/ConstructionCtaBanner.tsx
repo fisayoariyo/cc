@@ -47,7 +47,7 @@ export function ConstructionCtaBanner() {
             href={CONSTRUCTION_CONSULTATION_URL}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full bg-white px-10 py-4 text-base font-semibold text-[#1F2A24] shadow-lg transition hover:bg-white/90"
+            className="group inline-flex items-center gap-2 rounded-xl bg-white px-10 py-4 text-base font-semibold text-[#1F2A24] shadow-lg transition hover:bg-white/90"
           >
             Request a Free Consultation
             <ArrowUpRight

@@ -73,7 +73,7 @@ export function InquiriesTable({
         <button
           type="button"
           onClick={() => setVisibleCount(PAGE_SIZE)}
-          className="h-11 shrink-0 rounded-full bg-[#4b2e6f] px-6 text-sm font-semibold text-white hover:bg-[#3d245c]"
+          className="h-11 shrink-0 rounded-xl bg-[#4b2e6f] px-6 text-sm font-semibold text-white hover:bg-[#3d245c]"
         >
           Search
         </button>

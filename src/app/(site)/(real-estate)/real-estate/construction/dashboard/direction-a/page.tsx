@@ -63,7 +63,7 @@ export default function ConstructionDashboardDirectionAPreview() {
             <p className="text-xs uppercase tracking-[0.09em] text-muted-foreground">Latest approval</p>
             <p className="mt-2 text-xl font-semibold tracking-[-0.03em] text-foreground">Roofing tranche</p>
             <p className="mt-2 text-sm text-muted-foreground">Due in 48 hours to protect schedule.</p>
-            <button className="mt-4 inline-flex h-10 items-center rounded-full bg-[#500085] px-4 text-sm font-medium text-white hover:bg-[#3B0063]">
+            <button className="mt-4 inline-flex h-10 items-center rounded-xl bg-[#500085] px-4 text-sm font-medium text-white hover:bg-[#3B0063]">
               Approve payment
             </button>
           </div>

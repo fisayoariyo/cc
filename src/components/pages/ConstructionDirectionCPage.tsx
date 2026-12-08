@@ -120,7 +120,7 @@ export default function ConstructionDirectionCPage() {
                 <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                   <Link
                     href="/register?role=client&service=construction"
-                    className="inline-flex h-12 items-center justify-center rounded-full border border-white bg-white px-7 text-sm font-semibold uppercase tracking-[0.08em] text-black transition hover:bg-white/90"
+                    className="inline-flex h-12 items-center justify-center rounded-xl border border-white bg-white px-7 text-sm font-semibold uppercase tracking-[0.08em] text-black transition hover:bg-white/90"
                   >
                     Start Project
                   </Link>
@@ -128,7 +128,7 @@ export default function ConstructionDirectionCPage() {
                     href={CONSTRUCTION_CONSULTATION_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-12 items-center justify-center rounded-full border border-white/30 bg-white/10 px-7 text-sm font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-white/16"
+                    className="inline-flex h-12 items-center justify-center rounded-xl border border-white/30 bg-white/10 px-7 text-sm font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-white/16"
                   >
                     Speak to Craig
                     <ArrowUpRight className="ml-2 h-4 w-4" />
@@ -232,13 +232,13 @@ export default function ConstructionDirectionCPage() {
               href={CONSTRUCTION_CONSULTATION_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#3B0063] px-8 text-sm font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-[#2E004D]"
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-[#3B0063] px-8 text-sm font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-[#2E004D]"
             >
               Book Advisory Call
             </a>
             <Link
               href="/real-estate/construction"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-[#3B0063]/25 bg-white px-8 text-sm font-semibold uppercase tracking-[0.08em] text-[#3B0063] transition hover:bg-[#F3EBFA]"
+              className="inline-flex h-12 items-center justify-center rounded-xl border border-[#3B0063]/25 bg-white px-8 text-sm font-semibold uppercase tracking-[0.08em] text-[#3B0063] transition hover:bg-[#F3EBFA]"
             >
               Back to Current Landing
             </Link>

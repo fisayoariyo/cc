@@ -23,7 +23,7 @@ import type {
 const PROFILE_COLUMNS =
   'id, full_name, email, role, status, onboarding_paid, phone_number, passport_number, gender, agent_state, agent_lga, agent_address, nin, photo_url, next_of_kin_name, next_of_kin_phone, next_of_kin_relationship, onboarding_step, created_at, updated_at';
 const PROPERTY_COLUMNS =
-  'id, slug, title, description, price, location, category, property_type, images, amenities, status, admin_notes, reviewed_at, reviewed_by, is_featured, agent_id, created_at, updated_at';
+  'id, slug, title, description, price, location, category, property_type, bedrooms, bathrooms, size_sqm, images, amenities, status, admin_notes, reviewed_at, reviewed_by, is_featured, agent_id, created_at, updated_at';
 const TRAVEL_APPLICATION_COLUMNS =
   'id, client_id, service_type, destination, current_stage, notes, deletion_request_status, deletion_requested_at, deletion_requested_by, deletion_reviewed_at, deletion_reviewed_by, created_at, updated_at';
 const INQUIRY_COLUMNS =

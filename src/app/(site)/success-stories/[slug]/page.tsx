@@ -74,7 +74,7 @@ export default async function SuccessStoryDetailPage({
             <div className="space-y-5">
               <Link
                 href="/success-stories"
-                className="inline-flex rounded-full border border-[#d7c8eb] bg-[#f7f3fb] px-3 py-1 text-sm font-medium text-[#4b2e6f]"
+                className="inline-flex rounded-xl border border-[#d7c8eb] bg-[#f7f3fb] px-3 py-1 text-sm font-medium text-[#4b2e6f]"
               >
                 Back to success stories
               </Link>
@@ -202,7 +202,7 @@ export default async function SuccessStoryDetailPage({
                 </div>
                 <Link
                   href={`/success-stories?service=${story.service}`}
-                  className="rounded-full border border-[#d7c8eb] bg-white px-4 py-2 text-sm font-medium text-[#4b2e6f] hover:bg-[#f7f3fb]"
+                  className="rounded-xl border border-[#d7c8eb] bg-white px-4 py-2 text-sm font-medium text-[#4b2e6f] hover:bg-[#f7f3fb]"
                 >
                   View all
                 </Link>

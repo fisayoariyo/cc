@@ -237,14 +237,14 @@ export default async function ConstructionDashboardPage() {
               href={CONSTRUCTION_CONSULTATION_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-10 items-center rounded-full bg-[#500085] px-4 text-sm font-medium text-white hover:bg-[#3B0063]"
+              className="inline-flex h-10 items-center rounded-xl bg-[#500085] px-4 text-sm font-medium text-white hover:bg-[#3B0063]"
             >
               Book consultation
             </a>
             {hasConstructionStarted ? (
               <Link
                 href="/real-estate/construction"
-                className="inline-flex h-10 items-center rounded-full border border-border px-4 text-sm font-medium text-foreground hover:bg-muted"
+                className="inline-flex h-10 items-center rounded-xl border border-border px-4 text-sm font-medium text-foreground hover:bg-muted"
               >
                 View service page
               </Link>

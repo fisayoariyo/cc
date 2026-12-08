@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createNotificationsForAdmins } from '@/lib/supabase/notifications';
+import { sendInquiryNotification } from '@/lib/email/resend';
 
 export type InquirySubmitState = { error: string } | { success: true } | null;
 
@@ -57,6 +58,19 @@ export async function submitInquiry(
   });
   if (messageError) {
     console.error('submitInquiry case_messages', messageError.message);
+  }
+
+  try {
+    await sendInquiryNotification({
+      inquiryId: inquiryRow.id,
+      fullName: full_name,
+      email,
+      phone: phone || null,
+      inquiryType: inquiry_type,
+      message,
+    });
+  } catch (error) {
+    console.error('submitInquiry Resend notification', error);
   }
 
   await createNotificationsForAdmins(

@@ -73,7 +73,7 @@ export default async function DashboardResolverPage({
                 {enabled ? (
                   <Link
                     href={SERVICE_ROUTES[service]}
-                    className="inline-flex rounded-full px-4 py-2 text-sm bg-primary text-primary-foreground"
+                    className="inline-flex rounded-xl px-4 py-2 text-sm bg-primary text-primary-foreground"
                   >
                     Open dashboard
                   </Link>
@@ -81,7 +81,7 @@ export default async function DashboardResolverPage({
                   <form action={addClientServiceAndContinue.bind(null, service)}>
                     <button
                       type="submit"
-                      className="inline-flex rounded-full px-4 py-2 text-sm border border-border hover:bg-muted"
+                      className="inline-flex rounded-xl px-4 py-2 text-sm border border-border hover:bg-muted"
                     >
                       Add service
                     </button>
