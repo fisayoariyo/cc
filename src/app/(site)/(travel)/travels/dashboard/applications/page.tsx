@@ -61,7 +61,7 @@ export default async function TravelApplicationsPage({
       : null;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5 pb-24">
+    <div className="mx-auto max-w-3xl space-y-5">
       {shouldShowStarter ? (
         <div className="space-y-3">
           <Link

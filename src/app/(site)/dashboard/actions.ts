@@ -51,6 +51,30 @@ export type TravelFormState = { error: string } | null;
 export type UploadDocState = { error: string } | { success: true } | null;
 export type DeleteTravelApplicationState = { error: string } | { success: true } | null;
 
+const BUDGET_LABELS: Record<string, string> = {
+  under_2k: 'Under $2k',
+  '2k_5k': '$2k – $5k',
+  '5k_plus': '$5k+',
+};
+
+function composeTravelApplicationNotes(formData: FormData): string {
+  const freeform = String(formData.get('notes') ?? '').trim();
+  const departure = String(formData.get('departure_date') ?? '').trim();
+  const returnDate = String(formData.get('return_date') ?? '').trim();
+  const tripStyle = String(formData.get('trip_style') ?? '').trim();
+  const budgetKey = String(formData.get('budget') ?? '').trim();
+  const budget = BUDGET_LABELS[budgetKey] ?? '';
+
+  const parts: string[] = [];
+  if (departure) parts.push(`Departure: ${departure}`);
+  if (returnDate) parts.push(`Return: ${returnDate}`);
+  if (tripStyle) parts.push(`Trip style: ${tripStyle}`);
+  if (budget) parts.push(`Budget: ${budget}`);
+  if (freeform) parts.push(freeform);
+
+  return parts.join('\n');
+}
+
 export async function createTravelApplication(
   prevState: TravelFormState,
   formData: FormData,
@@ -65,7 +89,7 @@ export async function createTravelApplication(
 
   const service_type = normalizeTravelServiceType(String(formData.get('service_type') ?? '').trim());
   const destination = String(formData.get('destination') ?? '').trim();
-  const notes = String(formData.get('notes') ?? '').trim();
+  const notes = composeTravelApplicationNotes(formData);
 
   if (!service_type || !destination) {
     return { error: 'Service type and destination are required.' };

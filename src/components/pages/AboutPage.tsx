@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import Link from 'next/link';
 import { Target, Eye, Award, Users } from 'lucide-react';
 import { LandingHeroTitle } from '@/components/landing/landing-hero-title';
+import { CompanyPhotoGallery } from '@/components/pages/about/company-photo-gallery';
 
 const AboutTeamGallery = dynamic(
   () => import('@/components/pages/about/about-team-gallery').then((m) => m.AboutTeamGallery),
@@ -124,6 +125,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <CompanyPhotoGallery />
 
       <AboutTeamGallery />
 

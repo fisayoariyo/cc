@@ -27,6 +27,7 @@ export function ConstructionDashboardShell({
       ]}
       primaryActionHref="/real-estate/construction"
       primaryActionLabel="Start Project"
+      floatingMobileNav
     >
       {children}
     </DesktopServiceShell>

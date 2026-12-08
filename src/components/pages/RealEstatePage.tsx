@@ -11,9 +11,9 @@ import type { PropertyRecord } from '@/data/properties';
 export default function RealEstatePage({ featuredProperties }: { featuredProperties: PropertyRecord[] }) {
   const heroSlides = [
     {
-      image: 'https://images.unsplash.com/photo-1762568702039-9ef749e06152?w=1280&q=75',
-      title: 'Luxury on an Endless Horizon',
-      subtitle: 'Discover exceptional waterfront properties across Nigeria',
+      image: '/images/property-inspection-hero.webp',
+      title: 'From Blueprint to Reality',
+      subtitle: 'Custom residential developments built with precision engineering across Nigeria',
       cta: 'Explore Properties',
     ctaHref: '/properties',
     },

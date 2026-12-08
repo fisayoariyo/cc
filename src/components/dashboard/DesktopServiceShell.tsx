@@ -10,7 +10,10 @@ import { DashboardMobileBottomNav } from '@/components/dashboard/DashboardMobile
 import { DashboardShellHeader } from '@/components/dashboard/dashboard-shell-header';
 import { DashboardSidebarLink } from '@/components/dashboard/dashboard-sidebar-link';
 import { isNavItemActive, type DashboardNavItem } from '@/components/dashboard/dashboard-nav';
-import { dashboardMainBottomPaddingClassName } from '@/components/dashboard/DashboardMobileBottomNav';
+import {
+  dashboardMainBottomPaddingClassName,
+  dashboardMainBottomPaddingStyle,
+} from '@/components/dashboard/DashboardMobileBottomNav';
 import { ProfileAvatar } from '@/components/dashboard/profile-avatar';
 import { SidebarAccountMenu } from '@/components/dashboard/SidebarAccountMenu';
 import { cn } from '@/components/ui/utils';
@@ -119,9 +122,11 @@ export function DesktopServiceShell({
         <main
           className={cn(
             'flex-1 overflow-y-auto bg-[#FEFAF4]',
-            hideMobileHeader && !floatingMobileNav ? 'p-0' : 'p-4',
+            // Use px/pt (not p-*) so bottom padding below is never overridden by `p-4`.
+            hideMobileHeader && !floatingMobileNav ? 'p-0' : 'px-4 pt-4',
             dashboardMainBottomPaddingClassName(floatingMobileNav),
           )}
+          style={dashboardMainBottomPaddingStyle(floatingMobileNav)}
         >
           {children}
         </main>

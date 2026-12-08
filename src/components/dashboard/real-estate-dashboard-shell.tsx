@@ -21,6 +21,7 @@ export function RealEstateDashboardShell({
       ]}
       primaryActionHref="/properties"
       primaryActionLabel="Browse Properties"
+      floatingMobileNav
     >
       {children}
     </DesktopServiceShell>
