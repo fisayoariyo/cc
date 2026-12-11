@@ -24,6 +24,17 @@ export async function requestPasswordReset(
   if (!email) {
     return { error: 'Please enter your email address.' };
   }
+  try {
+    return await sendPasswordResetEmail(email, role, service);
+  } catch (error) {
+    console.error('Password reset request failed unexpectedly', {
+      name: error instanceof Error ? error.name : 'UnknownError',
+    });
+    return { error: 'We couldn’t request a reset link right now. Please try again.' };
+  }
+}
+
+async function sendPasswordResetEmail(email: string, role: string, service: string): Promise<ForgotState> {
   const supabase = await createClient();
   if (!supabase) return { error: 'Authentication is not configured. Check environment variables.' };
   const origin = await getAppOrigin();
