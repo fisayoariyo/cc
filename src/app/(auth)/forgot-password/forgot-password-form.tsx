@@ -1,8 +1,9 @@
 'use client';
 
 import { useActionState, useEffect } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Mail } from 'lucide-react';
+import { ArrowLeft, Mail } from 'lucide-react';
 import { requestPasswordReset, type ForgotState } from './actions';
 import { sendAgentPasswordResetOtp, type OtpSendState } from '@/app/(auth)/reset-password/verify/actions';
 import { RESET_EMAIL_KEY } from '@/lib/auth/reset-email';
@@ -158,6 +159,13 @@ export function ForgotPasswordForm({
               {isPending ? 'Sending link...' : 'Continue'}
             </Button>
           </form>
+          <Link
+            href={backHref}
+            className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {adminMode ? 'Back to admin sign in' : 'Back to sign in'}
+          </Link>
         </div>
       )}
     </AgentAuthShell>

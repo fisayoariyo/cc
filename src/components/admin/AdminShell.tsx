@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   Paintbrush,
   Plane,
+  Settings,
   Users,
 } from 'lucide-react';
 import logoLockupColor from '@/assets/CC Logo Lockup (color).svg';
@@ -32,6 +33,7 @@ const ALL_NAV_ITEMS: DashboardNavItem[] = [
   { href: '/admin/success-stories', label: 'Success Stories', icon: Images },
   { href: '/admin/inquiries', label: 'Inquiries', icon: Inbox },
   { href: '/admin/reported-issues', label: 'Reported Issues', icon: AlertCircle },
+  { href: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
 function AdminSidebar({
