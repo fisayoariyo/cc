@@ -30,10 +30,12 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 export function ResetPasswordForm({
   agentMode = false,
   adminMode = false,
+  recoveryFailed = false,
   service,
 }: {
   agentMode?: boolean;
   adminMode?: boolean;
+  recoveryFailed?: boolean;
   service?: 'travel' | 'real_estate' | 'construction' | 'interior_design';
 }) {
   const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
@@ -66,22 +68,33 @@ export function ResetPasswordForm({
   const successLoginHref = `${loginHref}${loginHref.includes('?') ? '&' : '?'}message=${encodeURIComponent(
     'Password updated successfully. Please sign in.',
   )}`;
+  const requestLinkHref = adminMode
+    ? '/forgot-password?role=admin'
+    : service
+      ? `/forgot-password?role=client&service=${service}`
+      : '/forgot-password';
 
   useEffect(() => {
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    if (recoveryFailed || hash.has('error') || hash.has('error_code')) {
+      setSessionError('This reset link could not be verified.');
+      setReady(true);
+      return;
+    }
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
       setSessionError('Configuration missing. Please contact support.');
       setReady(true);
       return;
     }
     setSupabase(createClient());
-  }, []);
+  }, [recoveryFailed]);
 
   useEffect(() => {
     if (!supabase) return;
     void (async () => {
       const { data } = await supabase.auth.getSession();
       if (!data.session) {
-        setSessionError('Reset link is invalid or expired. Please request another one.');
+        setSessionError('This reset link could not be verified.');
       }
       setReady(true);
     })();
@@ -89,6 +102,7 @@ export function ResetPasswordForm({
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (!ready || pending || sessionError) return;
     setMismatch(false);
     setSessionError(null);
     setToast(null);
@@ -243,7 +257,13 @@ export function ResetPasswordForm({
             </div>
           ) : (
             <>
-              {sessionError ? <AgentFormFeedback>{sessionError}</AgentFormFeedback> : null}
+              {sessionError ? (
+                <AgentFormFeedback>
+                  {sessionError}{' '}
+                  <Link href={requestLinkHref} className="underline">Request a new link</Link>
+                  {' and open it in the same browser you used to request it.'}
+                </AgentFormFeedback>
+              ) : null}
               {toast ? <AgentFormFeedback variant={toast.variant}>{toast.message}</AgentFormFeedback> : null}
               <form onSubmit={(e) => void onSubmit(e)} className="space-y-4 lg:space-y-5">
                 <div className="space-y-2">

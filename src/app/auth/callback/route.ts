@@ -28,18 +28,23 @@ export async function GET(request: Request) {
   const next =
     isPasswordRecovery && !safeNext.startsWith('/reset-password') ? fallbackNext : safeNext;
   const redirectToNext = () => NextResponse.redirect(new URL(next, origin));
+  const redirectRecoveryFailure = () => {
+    const destination = new URL(next, origin);
+    destination.searchParams.set('recovery', 'failed');
+    return NextResponse.redirect(destination);
+  };
 
   const err =
     url.searchParams.get('error_description') ?? url.searchParams.get('error');
   if (err) {
-    return isPasswordRecovery ? redirectToNext() : loginErrorRedirect(origin, err, next);
+    return isPasswordRecovery ? redirectRecoveryFailure() : loginErrorRedirect(origin, err, next);
   }
 
   if (code) {
     const supabase = await createClient();
     if (!supabase) {
       return isPasswordRecovery
-        ? redirectToNext()
+        ? redirectRecoveryFailure()
         : loginErrorRedirect(origin, 'Authentication is not configured.', next);
     }
     const { error } = await supabase.auth.exchangeCodeForSession(code);
@@ -76,12 +81,12 @@ export async function GET(request: Request) {
       return NextResponse.redirect(new URL(next, origin));
     }
     return isPasswordRecovery
-      ? redirectToNext()
+      ? redirectRecoveryFailure()
       : loginErrorRedirect(origin, error.message, next);
   }
 
   if (isPasswordRecovery) {
-    return redirectToNext();
+    return redirectRecoveryFailure();
   }
 
   return loginErrorRedirect(

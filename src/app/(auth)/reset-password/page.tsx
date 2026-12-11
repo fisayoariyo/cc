@@ -10,7 +10,12 @@ export const dynamic = 'force-dynamic';
 export default async function ResetPasswordPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ role?: string | string[]; service?: string | string[] }>;
+  searchParams?: Promise<{
+    role?: string | string[];
+    service?: string | string[];
+    recovery?: string | string[];
+    error?: string | string[];
+  }>;
 }) {
   const sp = (await searchParams) ?? {};
   const role = first(sp.role);
@@ -20,6 +25,7 @@ export default async function ResetPasswordPage({
     <ResetPasswordForm
       agentMode={role === 'agent'}
       adminMode={role === 'admin'}
+      recoveryFailed={first(sp.recovery) === 'failed' || Boolean(first(sp.error))}
       service={
         service === 'real_estate' ||
         service === 'travel' ||
