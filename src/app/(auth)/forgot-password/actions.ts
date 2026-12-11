@@ -30,8 +30,15 @@ export async function requestPasswordReset(
   const redirectUrl = origin ? new URL('/reset-password', origin) : null;
   if (redirectUrl && role === 'agent') {
     redirectUrl.searchParams.set('role', 'agent');
-  }
-  if (redirectUrl && (service === 'travel' || service === 'real_estate' || service === 'interior_design')) {
+  } else if (redirectUrl && role === 'admin') {
+    redirectUrl.searchParams.set('role', 'admin');
+  } else if (
+    redirectUrl &&
+    (service === 'travel' ||
+      service === 'real_estate' ||
+      service === 'construction' ||
+      service === 'interior_design')
+  ) {
     redirectUrl.searchParams.set('role', 'client');
     redirectUrl.searchParams.set('service', service);
   }

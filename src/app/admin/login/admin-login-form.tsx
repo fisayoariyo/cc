@@ -109,7 +109,7 @@ export function AdminLoginForm({
         </div>
 
         <div className="text-right">
-          <Link href="/forgot-password" className={ADMIN_LOGIN_FORGOT_LINK}>
+          <Link href="/forgot-password?role=admin" className={ADMIN_LOGIN_FORGOT_LINK}>
             Forgot password?
           </Link>
         </div>

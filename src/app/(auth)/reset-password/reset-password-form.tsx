@@ -1,7 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Eye, EyeOff, LockKeyhole } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { humanizeAuthError } from '@/lib/supabase/auth-errors';
@@ -29,34 +29,43 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 export function ResetPasswordForm({
   agentMode = false,
+  adminMode = false,
   service,
 }: {
   agentMode?: boolean;
-  service?: 'travel' | 'real_estate' | 'interior_design';
+  adminMode?: boolean;
+  service?: 'travel' | 'real_estate' | 'construction' | 'interior_design';
 }) {
-  const router = useRouter();
   const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
   const [ready, setReady] = useState(false);
   const [sessionError, setSessionError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [passwordUpdated, setPasswordUpdated] = useState(false);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [toast, setToast] = useState<{ variant: 'error' | 'success'; message: string } | null>(null);
+  const [toast, setToast] = useState<{ variant: 'error'; message: string } | null>(null);
   const [mismatch, setMismatch] = useState(false);
 
-  const shellVariant: AuthShellVariant = agentMode ? 'agent' : service ?? 'generic';
+  const shellVariant: AuthShellVariant = agentMode ? 'agent' : adminMode ? 'admin' : service ?? 'generic';
   const backHref = agentMode
     ? '/reset-password/verify?role=agent'
-    : service
-      ? `/login?role=client&service=${service}`
-      : '/login';
+    : adminMode
+      ? '/admin/login'
+      : service
+        ? `/login?role=client&service=${service}`
+        : '/login';
   const loginHref = agentMode
     ? '/login?role=agent'
-    : service
-      ? `/login?role=client&service=${service}`
-      : '/login';
+    : adminMode
+      ? '/admin/login'
+      : service
+        ? `/login?role=client&service=${service}`
+        : '/login';
+  const successLoginHref = `${loginHref}${loginHref.includes('?') ? '&' : '?'}message=${encodeURIComponent(
+    'Password updated successfully. Please sign in.',
+  )}`;
 
   useEffect(() => {
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
@@ -78,16 +87,12 @@ export function ResetPasswordForm({
     })();
   }, [supabase]);
 
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 4000);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
-
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setMismatch(false);
     setSessionError(null);
+    setToast(null);
+    setPasswordUpdated(false);
 
     if (password.length < 6) {
       setToast({ variant: 'error', message: 'Password must be at least 6 characters.' });
@@ -111,42 +116,51 @@ export function ResetPasswordForm({
       return;
     }
 
-    setToast({ variant: 'success', message: 'Password reset successfully' });
-    window.setTimeout(() => {
-      router.push(loginHref);
-    }, 1200);
+    setPasswordUpdated(true);
   }
 
   return (
     <AgentAuthShell
-        title="Reset password"
-        variant={shellVariant}
-        description={agentMode ? 'Choose a new password for your account.' : 'Create your password and confirm it.'}
-        visualTitle={agentMode ? 'Set a fresh password and continue' : undefined}
-        visualCopy={
-          agentMode
-            ? 'Protect your Charis Consult account with a new password and return to your dashboard flow.'
-            : undefined
-        }
-        agentAuthMobile={agentMode}
-        contentWidthClass={agentMode ? AGENT_AUTH_CONTENT_WIDTH : CLIENT_AUTH_CONTENT_WIDTH}
-        footerMode={agentMode ? 'pinned' : undefined}
-        actions={
-          agentMode ? (
+      title="Reset password"
+      variant={shellVariant}
+      description={agentMode ? 'Choose a new password for your account.' : 'Create your password and confirm it.'}
+      visualTitle={agentMode ? 'Set a fresh password and continue' : undefined}
+      visualCopy={
+        agentMode
+          ? 'Protect your Charis Consult account with a new password and return to your dashboard flow.'
+          : undefined
+      }
+      agentAuthMobile={agentMode || adminMode}
+      contentWidthClass={agentMode || adminMode ? AGENT_AUTH_CONTENT_WIDTH : CLIENT_AUTH_CONTENT_WIDTH}
+      footerMode={agentMode ? 'pinned' : undefined}
+      actions={
+        agentMode ? (
+          passwordUpdated ? (
+            <Button asChild className={AGENT_PRIMARY_BTN}>
+              <Link href={successLoginHref}>Continue to sign in</Link>
+            </Button>
+          ) : (
             <>
-              {toast ? (
-                <AgentFormFeedback variant={toast.variant}>{toast.message}</AgentFormFeedback>
-              ) : null}
+              {toast ? <AgentFormFeedback variant={toast.variant}>{toast.message}</AgentFormFeedback> : null}
               {sessionError && !toast ? <AgentFormFeedback>{sessionError}</AgentFormFeedback> : null}
-              <Button type="submit" form="reset-form" className={AGENT_PRIMARY_BTN} disabled={!ready || pending}>
+              <Button
+                type="submit"
+                form="reset-form"
+                className={AGENT_PRIMARY_BTN}
+                disabled={!ready || pending || Boolean(sessionError)}
+              >
                 {pending ? 'Updating...' : 'Continue'}
               </Button>
               <AgentBackButton href={backHref} />
             </>
-          ) : undefined
-        }
-      >
-        {agentMode ? (
+          )
+        ) : undefined
+      }
+    >
+      {agentMode ? (
+        passwordUpdated ? (
+          <AgentFormFeedback variant="success">Your password was changed successfully.</AgentFormFeedback>
+        ) : (
           <form id="reset-form" onSubmit={(e) => void onSubmit(e)} className={AGENT_FORM_STACK}>
             <div className={AGENT_FIELD_BLOCK}>
               <Label htmlFor="password" className={AGENT_LABEL_CLASS}>
@@ -211,42 +225,101 @@ export function ResetPasswordForm({
               ) : null}
             </div>
           </form>
-        ) : (
-          <div className="space-y-5">
-            <form onSubmit={(e) => void onSubmit(e)} className="space-y-4 lg:space-y-5">
-              <div className="space-y-2">
-                <Label htmlFor="password">Create your password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  autoComplete="new-password"
-                  required
-                  minLength={6}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="h-12 rounded-[18px]"
-                />
+        )
+      ) : (
+        <div className="space-y-5">
+          {passwordUpdated ? (
+            <div
+              role="status"
+              className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950"
+            >
+              <div>
+                <h2 className="text-lg font-semibold">Password changed successfully</h2>
+                <p className="mt-1 text-sm leading-6">You can now sign in with your new password.</p>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="confirm-password">Confirm password</Label>
-                <Input
-                  id="confirm-password"
-                  type="password"
-                  autoComplete="new-password"
-                  required
-                  minLength={6}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="h-12 rounded-[18px]"
-                />
-                {mismatch ? <p className="text-sm text-destructive">Password doesn&apos;t match</p> : null}
-              </div>
-              <Button type="submit" className={AGENT_PRIMARY_BTN} disabled={!ready || pending}>
-                {pending ? 'Updating...' : 'Continue'}
+              <Button asChild className={AGENT_PRIMARY_BTN}>
+                <Link href={successLoginHref}>Continue to sign in</Link>
               </Button>
-            </form>
-          </div>
-        )}
-      </AgentAuthShell>
+            </div>
+          ) : (
+            <>
+              {sessionError ? <AgentFormFeedback>{sessionError}</AgentFormFeedback> : null}
+              {toast ? <AgentFormFeedback variant={toast.variant}>{toast.message}</AgentFormFeedback> : null}
+              <form onSubmit={(e) => void onSubmit(e)} className="space-y-4 lg:space-y-5">
+                <div className="space-y-2">
+                  <Label htmlFor="password">Create your password</Label>
+                  <div className="relative">
+                    <Input
+                      id="password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      required
+                      minLength={6}
+                      value={password}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        setToast(null);
+                      }}
+                      placeholder="Enter a new password"
+                      className={cn(
+                        'h-12 rounded-[18px] border-[#94a3b8] bg-white px-4 pr-12 text-base text-[#111827] placeholder:text-[#64748b] focus-visible:border-[#3B0063] focus-visible:ring-[#3B0063]/30',
+                        mismatch && 'border-red-400',
+                      )}
+                    />
+                    <button
+                      type="button"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6b7280] transition hover:text-[#111827]"
+                      onClick={() => setShowPassword((value) => !value)}
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="confirm-password">Confirm password</Label>
+                  <div className="relative">
+                    <Input
+                      id="confirm-password"
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      required
+                      minLength={6}
+                      value={confirmPassword}
+                      onChange={(e) => {
+                        setConfirmPassword(e.target.value);
+                        setMismatch(false);
+                        setToast(null);
+                      }}
+                      placeholder="Confirm your new password"
+                      className={cn(
+                        'h-12 rounded-[18px] border-[#94a3b8] bg-white px-4 pr-12 text-base text-[#111827] placeholder:text-[#64748b] focus-visible:border-[#3B0063] focus-visible:ring-[#3B0063]/30',
+                        mismatch && 'border-red-400',
+                      )}
+                    />
+                    <button
+                      type="button"
+                      aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6b7280] transition hover:text-[#111827]"
+                      onClick={() => setShowConfirmPassword((value) => !value)}
+                    >
+                      {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                  {mismatch ? <p className="text-sm text-destructive">Password doesn&apos;t match</p> : null}
+                </div>
+                <Button
+                  type="submit"
+                  className={AGENT_PRIMARY_BTN}
+                  disabled={!ready || pending || Boolean(sessionError)}
+                >
+                  {pending ? 'Updating...' : 'Continue'}
+                </Button>
+              </form>
+            </>
+          )}
+        </div>
+      )}
+    </AgentAuthShell>
   );
 }

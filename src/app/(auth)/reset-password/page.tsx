@@ -19,8 +19,12 @@ export default async function ResetPasswordPage({
   return (
     <ResetPasswordForm
       agentMode={role === 'agent'}
+      adminMode={role === 'admin'}
       service={
-        service === 'real_estate' || service === 'travel' || service === 'interior_design'
+        service === 'real_estate' ||
+        service === 'travel' ||
+        service === 'construction' ||
+        service === 'interior_design'
           ? service
           : undefined
       }

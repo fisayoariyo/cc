@@ -34,10 +34,12 @@ const CLIENT_FIELD_CLASS =
 
 export function ForgotPasswordForm({
   agentMode = false,
+  adminMode = false,
   service,
 }: {
   agentMode?: boolean;
-  service?: 'travel' | 'real_estate' | 'interior_design';
+  adminMode?: boolean;
+  service?: 'travel' | 'real_estate' | 'construction' | 'interior_design';
 }) {
   const router = useRouter();
   const [emailState, emailAction, emailPending] = useActionState<ForgotState, FormData>(
@@ -53,10 +55,12 @@ export function ForgotPasswordForm({
   const formAction = agentMode ? otpAction : emailAction;
   const isPending = agentMode ? otpPending : emailPending;
 
-  const shellVariant: AuthShellVariant = agentMode ? 'agent' : service ?? 'generic';
+  const shellVariant: AuthShellVariant = agentMode ? 'agent' : adminMode ? 'admin' : service ?? 'generic';
   const backHref = agentMode
     ? '/login?role=agent'
-    : service
+    : adminMode
+      ? '/admin/login'
+      : service
       ? `/login?role=client&service=${service}`
       : '/login';
 
@@ -128,10 +132,11 @@ export function ForgotPasswordForm({
               Reset email sent. Check your inbox and spam folder.
             </div>
           ) : null}
+          {state && 'error' in state ? <AgentFormFeedback>{state.error}</AgentFormFeedback> : null}
 
           <form action={formAction} className="space-y-4 lg:space-y-5">
-            <input type="hidden" name="role" value="client" />
-            {service ? <input type="hidden" name="service" value={service} /> : null}
+            <input type="hidden" name="role" value={adminMode ? 'admin' : 'client'} />
+            {!adminMode && service ? <input type="hidden" name="service" value={service} /> : null}
 
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>

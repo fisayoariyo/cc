@@ -17,8 +17,13 @@ export default async function ForgotPasswordPage({
   return (
     <ForgotPasswordForm
       agentMode={role === 'agent'}
+      adminMode={role === 'admin'}
       service={
-        service === 'real_estate' || service === 'travel' || service === 'interior_design'
+        role !== 'admin' &&
+        (service === 'real_estate' ||
+          service === 'travel' ||
+          service === 'construction' ||
+          service === 'interior_design')
           ? service
           : undefined
       }
