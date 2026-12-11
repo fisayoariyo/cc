@@ -13,6 +13,8 @@ interface HeroSlide {
   subtitle: string;
   cta?: string;
   ctaHref?: string;
+  zoom?: boolean;
+  overlay?: 'default' | 'strong';
 }
 
 interface CinematicHeroProps {
@@ -53,7 +55,7 @@ export default function CinematicHero({ slides, autoPlayInterval = 6000 }: Cinem
           {/* Ken Burns Zoom Effect on Image */}
           <motion.div
             initial={{ scale: 1 }}
-            animate={{ scale: 1.1 }}
+            animate={{ scale: slides[currentSlide].zoom === false ? 1 : 1.1 }}
             transition={{ duration: autoPlayInterval / 1000, ease: 'linear' }}
             className="absolute inset-0 w-full h-full"
           >
@@ -66,7 +68,13 @@ export default function CinematicHero({ slides, autoPlayInterval = 6000 }: Cinem
               className="object-cover"
             />
             {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1f2a24]/55 via-[#1f2a24]/35 to-[#1f2a24]/70" />
+            <div
+              className={`absolute inset-0 bg-gradient-to-b ${
+                slides[currentSlide].overlay === 'strong'
+                  ? 'from-[#1f2a24]/80 via-[#1f2a24]/68 to-[#1f2a24]/85'
+                  : 'from-[#1f2a24]/55 via-[#1f2a24]/35 to-[#1f2a24]/70'
+              }`}
+            />
           </motion.div>
 
           {/* Content with Parallax Effect */}

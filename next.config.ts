@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 export default function config(): NextConfig {
   return {
-    allowedDevOrigins: ['192.168.18.19'],
+    allowedDevOrigins: ['192.168.18.12', '192.168.18.19'],
     experimental: {
       serverActions: {
         bodySizeLimit: '5mb',

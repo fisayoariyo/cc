@@ -12,6 +12,15 @@ const TRAVEL_CLIENT_LOGIN = '/login?role=client&service=travel&next=/travel/dash
 export default function TravelPage() {
   const heroSlides = [
     {
+      image: '/images/charis/travel-hike.webp',
+      title: 'Make Room for New Experiences',
+      subtitle: 'Thoughtful travel planning for the places and moments you want to explore',
+      cta: 'Plan Your Trip',
+      ctaHref: '/travel#services',
+      zoom: false,
+      overlay: 'strong' as const,
+    },
+    {
       image: 'https://images.unsplash.com/photo-1768069794857-9306ac167c6e?w=1280&q=75',
       title: 'Your Journey Starts Here',
       subtitle: 'Expert guidance for education, work, and travel abroad',
@@ -23,7 +32,7 @@ export default function TravelPage() {
       title: 'Global Opportunities Await',
       subtitle: 'Visa advisory, relocation, and mobility solutions',
       cta: 'How It Works',
-    ctaHref: '/travel#how-it-works',
+      ctaHref: '/travel#how-it-works',
     },
   ];
 

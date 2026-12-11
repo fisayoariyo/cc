@@ -67,6 +67,13 @@ export type ProjectItem = {
 
 export const featuredProjects: ProjectItem[] = [
   {
+    name: 'On-site Construction Management',
+    location: 'Nigeria',
+    year: 2026,
+    category: 'Site Supervision',
+    image: '/images/charis/construction-scaffolding.webp',
+  },
+  {
     name: 'Lekki Skyline Residences',
     location: 'Lagos, Nigeria',
     year: 2024,
@@ -169,8 +176,7 @@ export const whyChooseUsPoints = [
   'Dedicated Project Managers',
 ] as const;
 
-export const whyChooseUsImage =
-  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80';
+export const whyChooseUsImage = '/images/charis/construction-team.webp';
 
 export const navLinks = [
   { label: 'Home', href: '#hero' },

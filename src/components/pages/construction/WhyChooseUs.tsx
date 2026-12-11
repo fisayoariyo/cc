@@ -14,7 +14,7 @@ export function WhyChooseUs() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.8 }}
-          className="relative aspect-[4/5] overflow-hidden rounded-2xl"
+          className="relative aspect-[16/10] overflow-hidden rounded-2xl"
         >
           <Image
             src={whyChooseUsImage}
@@ -23,7 +23,8 @@ export function WhyChooseUs() {
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-black/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
         </motion.div>
 
         <motion.div

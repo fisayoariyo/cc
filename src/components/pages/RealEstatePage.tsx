@@ -1,45 +1,23 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import { LazyCinematicHero as CinematicHero } from '@/components/landing/lazy-cinematic-hero';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'motion/react';
 import PropertyCard from '@/components/PropertyCard';
-import { ConstructionServiceJourney } from '@/components/pages/ConstructionServiceJourney';
-import { ArrowRight, Building2, ChevronUp, Home, MapPin } from 'lucide-react';
+import { ArrowRight, Building2, Home, MapPin } from 'lucide-react';
 import type { PropertyRecord } from '@/data/properties';
 
 export default function RealEstatePage({ featuredProperties }: { featuredProperties: PropertyRecord[] }) {
-  const [activeServiceTab, setActiveServiceTab] = useState<'properties' | 'construction'>('properties');
-  const [showBackToTabs, setShowBackToTabs] = useState(false);
-  const tabsSectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    let frame = 0;
-    const updateVisibility = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const tabsSection = tabsSectionRef.current;
-        setShowBackToTabs(Boolean(tabsSection && window.scrollY > tabsSection.offsetTop + 240));
-      });
-    };
-
-    updateVisibility();
-    window.addEventListener('scroll', updateVisibility, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', updateVisibility);
-    };
-  }, []);
-
   const heroSlides = [
     {
       image: '/images/property-inspection-hero.webp',
       title: 'From Blueprint to Reality',
-      subtitle: 'Custom residential developments built with precision engineering across Nigeria',
+      subtitle: 'Local property expertise and trusted guidance from the Charis team',
       cta: 'Explore Properties',
-    ctaHref: '/properties',
+      ctaHref: '/properties',
+      zoom: false,
+      overlay: 'strong' as const,
     },
     {
       image: 'https://images.unsplash.com/photo-1775466989637-a142f04aa2ad?w=1280&q=75',
@@ -52,7 +30,7 @@ export default function RealEstatePage({ featuredProperties }: { featuredPropert
       image: 'https://images.unsplash.com/photo-1775466989717-6ca5a1943c6a?w=1280&q=75',
       title: 'Your Dream Home Awaits',
       subtitle: 'Curated selection of luxury real estate',
-      cta: 'Start Your Journey',
+      cta: 'Buy Your New Home',
     ctaHref: '/properties',
     },
   ];
@@ -68,102 +46,74 @@ export default function RealEstatePage({ featuredProperties }: { featuredPropert
     <div className="min-h-screen bg-background">
       <CinematicHero slides={heroSlides} autoPlayInterval={7000} />
 
-      <section
-        id="real-estate-service-tabs"
-        ref={tabsSectionRef}
-        className="scroll-mt-24 bg-muted/50 px-6 py-20 lg:px-8"
-      >
+      <section className="py-24 px-6 lg:px-8 bg-muted/50">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-8"
+            className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-light text-foreground mb-4">
-              {activeServiceTab === 'properties' ? 'Featured Properties' : 'Construction Services'}
-            </h2>
+            <h2 className="text-4xl md:text-5xl font-light text-foreground mb-4">Featured Properties</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {activeServiceTab === 'properties'
-                ? 'Handpicked luxury estates from our premium collection'
-                : 'Plan and deliver your next residential or commercial development with Charis.'}
+              Handpicked luxury estates from our premium collection
             </p>
           </motion.div>
 
-          <div className="mx-auto mb-10 flex w-fit rounded-2xl border border-border bg-white p-1.5 shadow-sm" role="group" aria-label="Real estate services">
-            <button
-              type="button"
-              aria-pressed={activeServiceTab === 'properties'}
-              onClick={() => setActiveServiceTab('properties')}
-              className={`rounded-xl px-6 py-3 text-sm font-medium transition-colors sm:min-w-40 ${
-                activeServiceTab === 'properties'
-                  ? 'bg-primary text-primary-foreground shadow-sm'
-                  : 'text-foreground hover:bg-muted'
-              }`}
-            >
-              Properties
-            </button>
-            <button
-              type="button"
-              aria-pressed={activeServiceTab === 'construction'}
-              onClick={() => setActiveServiceTab('construction')}
-              className={`rounded-xl px-6 py-3 text-sm font-medium transition-colors sm:min-w-40 ${
-                activeServiceTab === 'construction'
-                  ? 'bg-primary text-primary-foreground shadow-sm'
-                  : 'text-foreground hover:bg-muted'
-              }`}
-            >
-              Construction Services
-            </button>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredProperties.map((property, index) => (
+              <motion.div
+                key={property.id}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+              >
+                <PropertyCard
+                  image={property.image}
+                  title={property.title}
+                  location={property.location}
+                  price={property.price}
+                  beds={property.beds}
+                  baths={property.baths}
+                  sqm={property.sqm}
+                  type={property.type}
+                  slug={property.slug}
+                />
+              </motion.div>
+            ))}
           </div>
 
-          {activeServiceTab === 'properties' ? (
-            <>
-              {featuredProperties.length > 0 ? (
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                  {featuredProperties.slice(0, 3).map((property, index) => (
-                    <motion.div
-                      key={property.id}
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
-                    >
-                      <PropertyCard
-                        image={property.image}
-                        title={property.title}
-                        location={property.location}
-                        price={property.price}
-                        description={property.description}
-                        beds={property.beds}
-                        baths={property.baths}
-                        sqm={property.sqm}
-                        type={property.type}
-                        slug={property.slug}
-                      />
-                    </motion.div>
-                  ))}
-                </div>
-              ) : (
-                <p className="rounded-2xl border border-border bg-white px-6 py-10 text-center text-muted-foreground">
-                  Featured properties will appear here soon. Browse all listings to see what is available.
-                </p>
-              )}
-              <div className="mt-8 text-center">
-                <Link
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center mt-12 flex flex-col sm:flex-row items-center justify-center gap-3"
+          >
+            <Link
                   href="/properties"
-                  className="inline-flex items-center rounded-xl bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-md shadow-primary/15 transition-colors hover:bg-primary/90"
-                >
-                  View All Properties <ArrowRight size={18} className="ml-2" />
-                </Link>
-              </div>
-            </>
-          ) : null}
+              className="inline-flex items-center px-8 py-4 bg-primary text-primary-foreground text-sm font-medium rounded-full hover:bg-primary/90 transition-colors shadow-md shadow-primary/15"
+            >
+              View All Properties
+              <ArrowRight size={18} className="ml-2" />
+            </Link>
+            <Link
+              href="/register?role=agent"
+              className="inline-flex items-center px-8 py-4 bg-card text-foreground text-sm font-medium rounded-full border border-border hover:bg-muted transition-colors"
+            >
+              Become Agent
+            </Link>
+            <Link
+              href="/real-estate/construction"
+              className="inline-flex items-center px-8 py-4 bg-card text-foreground text-sm font-medium rounded-full border border-border hover:bg-muted transition-colors"
+            >
+              Construction Services
+            </Link>
+          </motion.div>
         </div>
       </section>
 
-      {activeServiceTab === 'properties' ? (
-        <>
       <section className="py-24 px-6 lg:px-8 bg-background">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -308,13 +258,13 @@ export default function RealEstatePage({ featuredProperties }: { featuredPropert
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                   href="/properties"
-                className="inline-flex px-8 py-4 bg-primary text-primary-foreground text-sm font-medium rounded-xl hover:bg-primary/90 transition-colors shadow-md shadow-primary/15"
+                className="inline-flex px-8 py-4 bg-primary text-primary-foreground text-sm font-medium rounded-full hover:bg-primary/90 transition-colors shadow-md shadow-primary/15"
               >
                 Browse Properties
               </Link>
               <Link
                 href="/register?role=client&service=real_estate"
-                className="inline-flex px-8 py-4 bg-card text-foreground text-sm font-medium rounded-xl border border-border hover:bg-muted transition-colors"
+                className="inline-flex px-8 py-4 bg-card text-foreground text-sm font-medium rounded-full border border-border hover:bg-muted transition-colors"
               >
                 Start as Client
               </Link>
@@ -322,23 +272,6 @@ export default function RealEstatePage({ featuredProperties }: { featuredPropert
           </motion.div>
         </div>
       </section>
-        </>
-      ) : (
-        <ConstructionServiceJourney />
-      )}
-
-      {showBackToTabs && (
-        <button
-          type="button"
-          onClick={() => tabsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          className="fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-colors hover:bg-primary/90 sm:bottom-8 sm:right-8"
-          aria-label="Back to service tabs"
-          title="Back to service tabs"
-        >
-          <ChevronUp size={18} />
-          <span>Back to tabs</span>
-        </button>
-      )}
     </div>
   );
 }
