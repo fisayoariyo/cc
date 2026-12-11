@@ -11,6 +11,7 @@ import {
   Images,
   Inbox,
   LayoutDashboard,
+  Paintbrush,
   Plane,
   Users,
 } from 'lucide-react';
@@ -25,6 +26,7 @@ const ALL_NAV_ITEMS: DashboardNavItem[] = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard },
   { href: '/admin/travel-applications', label: 'Travel', icon: Plane },
   { href: '/admin/construction-projects', label: 'Construction', icon: Hammer },
+  { href: '/admin/interior-design', label: 'Interior Design', icon: Paintbrush },
   { href: '/admin/listings', label: 'Agent Management', icon: Building2 },
   { href: '/admin/agents', label: 'Agent Verification', icon: Users },
   { href: '/admin/success-stories', label: 'Success Stories', icon: Images },

@@ -12,9 +12,18 @@ const TRAVEL_CLIENT_LOGIN = '/login?role=client&service=travel&next=/travel/dash
 export default function TravelPage() {
   const heroSlides = [
     {
-      image: '/images/charis/travel-hike.webp',
+      image: '/images/charis/travel-group.webp',
       title: 'Make Room for New Experiences',
       subtitle: 'Thoughtful travel planning for the places and moments you want to explore',
+      cta: 'Plan Your Trip',
+      ctaHref: '/travel#services',
+      zoom: false,
+      overlay: 'strong' as const,
+    },
+    {
+      image: '/images/charis/travel-hiking.webp',
+      title: 'Discover New Places Together',
+      subtitle: 'Plan a memorable trip with support from the Charis team',
       cta: 'Plan Your Trip',
       ctaHref: '/travel#services',
       zoom: false,

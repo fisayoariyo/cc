@@ -12,6 +12,7 @@ function isAppShellRoute(pathname: string): boolean {
     pathname.startsWith('/travel/dashboard') ||
     pathname.startsWith('/real-estate/dashboard') ||
     pathname.startsWith('/real-estate/construction/dashboard') ||
+    pathname.startsWith('/interior-design/dashboard') ||
     pathname.startsWith('/agent')
   );
 }

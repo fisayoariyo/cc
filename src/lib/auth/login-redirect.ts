@@ -1,4 +1,4 @@
-type ClientService = 'travel' | 'real_estate' | 'construction';
+type ClientService = 'travel' | 'real_estate' | 'construction' | 'interior_design';
 
 export function clientServiceFromPath(pathname: string): ClientService | undefined {
   if (pathname.startsWith('/travel/dashboard') || pathname.startsWith('/travels/dashboard')) {
@@ -9,6 +9,9 @@ export function clientServiceFromPath(pathname: string): ClientService | undefin
   }
   if (pathname.startsWith('/real-estate/dashboard')) {
     return 'real_estate';
+  }
+  if (pathname.startsWith('/interior-design/dashboard')) {
+    return 'interior_design';
   }
   return undefined;
 }
@@ -69,7 +72,12 @@ export function shouldShowLoginPicker(input: { role?: string; service?: ClientSe
 }
 
 export function parseExplicitClientService(service?: string): ClientService | undefined {
-  if (service === 'travel' || service === 'real_estate' || service === 'construction') {
+  if (
+    service === 'travel' ||
+    service === 'real_estate' ||
+    service === 'construction' ||
+    service === 'interior_design'
+  ) {
     return service;
   }
   return undefined;

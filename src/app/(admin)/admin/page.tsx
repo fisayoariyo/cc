@@ -1,4 +1,4 @@
-import { Building2, Hammer, Inbox, Plane, Users } from 'lucide-react';
+import { Building2, Hammer, Inbox, Paintbrush, Plane, Users } from 'lucide-react';
 import { AdminPageShell } from '@/components/admin/admin-page-shell';
 import { AdminQuickLink } from '@/components/admin/admin-quick-link';
 import { AdminStatCard } from '@/components/admin/admin-stat-card';
@@ -13,6 +13,7 @@ export default async function AdminDashboardPage() {
     missingAgentStatusRes,
     travelRes,
     constructionRes,
+    interiorDesignRes,
     openInquiriesRes,
   ] = supabase
     ? await Promise.all([
@@ -22,6 +23,7 @@ export default async function AdminDashboardPage() {
         supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'agent').is('status', null),
         supabase.from('travel_applications').select('id', { count: 'exact', head: true }),
         supabase.from('construction_projects').select('id', { count: 'exact', head: true }),
+        supabase.from('interior_design_requests').select('id', { count: 'exact', head: true }),
         supabase.from('inquiries').select('id', { count: 'exact', head: true }).eq('status', 'new'),
       ])
     : [];
@@ -35,11 +37,18 @@ export default async function AdminDashboardPage() {
     { label: 'Active listings', value: activeListingsRes?.count ?? 0, href: '/admin/listings', icon: Building2 },
     { label: 'Pending listings', value: pendingListingsRes?.count ?? 0, href: '/admin/listings', icon: Building2 },
     { label: 'Construction', value: constructionRes?.count ?? 0, href: '/admin/construction-projects', icon: Hammer },
+    {
+      label: 'Interior design',
+      value: interiorDesignRes?.count ?? 0,
+      href: '/admin/interior-design',
+      icon: Paintbrush,
+    },
   ] as const;
 
   const quickLinks = [
     { label: 'Inquiry inbox', href: '/admin/inquiries', copy: 'New messages from the site contact form.' },
     { label: 'Travel applications', href: '/admin/travel-applications', copy: 'Documents, stages, and client threads.' },
+    { label: 'Interior design requests', href: '/admin/interior-design', copy: 'Property briefs, project stages, and client updates.' },
     { label: 'Agent verification', href: '/admin/agents', copy: 'Approve or reject new agent accounts.' },
     { label: 'Listings', href: '/admin/listings', copy: 'Moderate property submissions.' },
     { label: 'Reported issues', href: '/admin/reported-issues', copy: 'Agent support tickets from Help desk.' },

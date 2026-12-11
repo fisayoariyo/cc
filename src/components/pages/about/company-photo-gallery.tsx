@@ -30,7 +30,7 @@ const photos: GalleryPhoto[] = [
   { src: '/images/company-gallery/IMG_4285.webp', alt: 'Team group photo outdoors', caption: 'A day out together', category: 'Group Trips', width: 2836, height: 3781 },
   { src: '/images/company-gallery/IMG_4287.webp', alt: 'Team gathering beside a pool during an outing', caption: 'Team outing by the pool', category: 'Group Trips', width: 2268, height: 4032 },
   { src: '/images/company-gallery/IMG_4354.webp', alt: 'Colleagues together outside during a group trip', caption: 'Colleagues on a group trip', category: 'Group Trips', width: 2253, height: 4006 },
-  { src: '/images/charis/community-event.webp', alt: 'A large group gathered outside a brick building during an event', caption: 'A community gathering outside the event venue', category: 'Community Events', width: 2000, height: 1333 },
+  { src: '/images/charis/travel-group.webp', alt: 'A large group gathered outside a brick building during an event', caption: 'A community gathering outside the event venue', category: 'Community Events', width: 2000, height: 1159 },
 ];
 
 const categories = ['All moments', 'Partnerships', 'Group Trips', 'Property inspections', 'Community Events'] as const;

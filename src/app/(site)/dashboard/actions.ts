@@ -44,6 +44,9 @@ export async function addClientServiceAndContinue(service: ClientServiceType): P
   if (service === 'real_estate') {
     redirect('/real-estate/dashboard');
   }
+  if (service === 'interior_design') {
+    redirect('/interior-design/dashboard');
+  }
   redirect('/real-estate/construction/dashboard');
 }
 

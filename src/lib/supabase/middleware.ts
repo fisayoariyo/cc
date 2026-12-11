@@ -22,6 +22,7 @@ export async function updateSession(request: NextRequest) {
   const isTravelClientRoute = path.startsWith('/travel/dashboard');
   const isRealEstateClientRoute = path.startsWith('/real-estate/dashboard');
   const isConstructionClientRoute = path.startsWith('/real-estate/construction/dashboard');
+  const isInteriorDesignClientRoute = path.startsWith('/interior-design/dashboard');
   const isAgentRoute = path.startsWith('/agent');
   const isAgentOnboardingRoute = path.startsWith('/agent/onboarding');
   const isAgentUnderReviewRoute = path === '/agent/under-review';
@@ -31,6 +32,7 @@ export async function updateSession(request: NextRequest) {
     isTravelClientRoute ||
     isRealEstateClientRoute ||
     isConstructionClientRoute ||
+    isInteriorDesignClientRoute ||
     isAgentRoute;
 
   if (!isProtectedRoute) {
@@ -208,7 +210,13 @@ export async function updateSession(request: NextRequest) {
     }
   }
 
-  if ((isTravelClientRoute || isRealEstateClientRoute || isConstructionClientRoute) && profile?.role !== 'client') {
+  if (
+    (isTravelClientRoute ||
+      isRealEstateClientRoute ||
+      isConstructionClientRoute ||
+      isInteriorDesignClientRoute) &&
+    profile?.role !== 'client'
+  ) {
     if (profile?.role === 'admin') return NextResponse.redirect(new URL('/admin', request.url));
     if (profile?.role === 'agent') return NextResponse.redirect(new URL('/agent', request.url));
     return NextResponse.redirect(new URL('/dashboard', request.url));
@@ -233,6 +241,14 @@ export async function updateSession(request: NextRequest) {
 
     if (isConstructionClientRoute) {
       supabaseResponse.cookies.set(LAST_CLIENT_SERVICE_COOKIE, 'construction', {
+        path: '/',
+        maxAge: LAST_CLIENT_SERVICE_MAX_AGE,
+        sameSite: 'lax',
+      });
+    }
+
+    if (isInteriorDesignClientRoute) {
+      supabaseResponse.cookies.set(LAST_CLIENT_SERVICE_COOKIE, 'interior_design', {
         path: '/',
         maxAge: LAST_CLIENT_SERVICE_MAX_AGE,
         sameSite: 'lax',

@@ -16,5 +16,6 @@ export const config = {
     '/travels/dashboard/:path*',
     '/real-estate/dashboard/:path*',
     '/real-estate/construction/dashboard/:path*',
+    '/interior-design/dashboard/:path*',
   ],
 };

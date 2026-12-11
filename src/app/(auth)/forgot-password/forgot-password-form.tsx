@@ -37,7 +37,7 @@ export function ForgotPasswordForm({
   service,
 }: {
   agentMode?: boolean;
-  service?: 'travel' | 'real_estate';
+  service?: 'travel' | 'real_estate' | 'interior_design';
 }) {
   const router = useRouter();
   const [emailState, emailAction, emailPending] = useActionState<ForgotState, FormData>(

@@ -14,11 +14,11 @@ Roles: admin, agent, client.
 
 2. Directory Structure (Actual)
 
-src/app/(site): Public pages (Real Estate, Travels, Construction).
+src/app/(site): Public pages (Real Estate, Travels, Construction) and service dashboards.
 
 src/app/(auth): Login/Register flows.
 
-src/app/(admin)/admin: Full business management (Properties, Agents, Travel Apps).
+src/app/(admin)/admin: Full business management (Properties, Agents, Travel Apps, Construction, Interior Design).
 
 src/app/dashboard: Client portal.
 
@@ -40,6 +40,10 @@ travel_applications: Visa & mobility tracking.
 
 application_stage_history: Timeline tracking for travel clients.
 
+interior_design_requests: Client property briefs and tracked design requests.
+
+interior_design_stage_history: Admin-managed design request timeline.
+
 4. Admin Management Goals (UI-Based)
 
 To ensure the owner can manage everything without code:
@@ -47,6 +51,8 @@ To ensure the owner can manage everything without code:
 Admin Properties: /admin/properties - List/Create/Edit all listings.
 
 Admin Travel: /admin/travel - Manage visas and update stage history.
+
+Admin Interior Design: /admin/interior-design - Review property briefs, update request stages, and message clients.
 
 Admin Agents: /admin/agents - Verify and approve new sign-ups.
 

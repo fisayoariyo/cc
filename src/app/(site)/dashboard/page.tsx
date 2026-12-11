@@ -11,12 +11,14 @@ const SERVICE_ROUTES = {
   travel: '/travel/dashboard',
   real_estate: '/real-estate/dashboard',
   construction: '/real-estate/construction/dashboard',
+  interior_design: '/interior-design/dashboard',
 } as const;
 
 const SERVICE_LABELS = {
   travel: 'Travel',
   real_estate: 'Real Estate',
   construction: 'Construction',
+  interior_design: 'Interior Design',
 } as const;
 
 export default async function DashboardResolverPage({
@@ -39,7 +41,10 @@ export default async function DashboardResolverPage({
 
   const dashboardServices = services.filter(
     (service): service is keyof typeof SERVICE_ROUTES =>
-      service === 'travel' || service === 'real_estate' || service === 'construction',
+      service === 'travel' ||
+      service === 'real_estate' ||
+      service === 'construction' ||
+      service === 'interior_design',
   );
 
   const params = (await searchParams) ?? {};
@@ -64,7 +69,7 @@ export default async function DashboardResolverPage({
           </div>
         ) : null}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {(Object.keys(SERVICE_ROUTES) as Array<keyof typeof SERVICE_ROUTES>).map((service) => {
             const enabled = dashboardServices.includes(service);
             return (

@@ -28,9 +28,10 @@ const LOGIN_DESCRIPTION = {
   travel: 'Sign in to manage your travel applications and track updates from your dashboard.',
   real_estate: 'Sign in to access saved properties, searches, and your real-estate dashboard.',
   construction: 'Sign in to follow construction requests, BOQ updates, and project milestones.',
+  interior_design: 'Sign in to submit an interior design brief and follow updates from our team.',
 } as const;
 
-type ClientService = 'travel' | 'real_estate' | 'construction';
+type ClientService = 'travel' | 'real_estate' | 'construction' | 'interior_design';
 
 type LoginFormProps =
   | {

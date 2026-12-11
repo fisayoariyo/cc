@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { getViewerContext } from '@/lib/supabase/dashboard-access';
 import { createNotification, createNotificationsForAdmins } from '@/lib/supabase/notifications';
 import type { CaseMessageVisibility } from '@/lib/types/database';
@@ -146,6 +147,119 @@ export async function postTravelClientMessage(
 
   revalidatePath('/travel/dashboard/applications');
   revalidatePath('/admin/travel-applications');
+  revalidatePath('/admin');
+  return { success: true };
+}
+
+export async function postInteriorDesignAdminMessage(
+  prevState: CaseMessageFormState,
+  formData: FormData,
+): Promise<CaseMessageFormState> {
+  const viewer = await getViewerContext();
+  if (!viewer) return { error: 'You must be signed in.' };
+  if (viewer.role !== 'admin' && viewer.role !== 'agent') return { error: 'Not allowed.' };
+
+  const requestId = String(formData.get('interior_design_request_id') ?? '').trim();
+  const body = String(formData.get('body') ?? '').trim();
+  const visibility = String(formData.get('visibility') ?? 'client').trim() as CaseMessageVisibility;
+  if (!requestId || !body) return { error: 'Message cannot be empty.' };
+  if (visibility !== 'internal' && visibility !== 'client') return { error: 'Invalid visibility.' };
+
+  const supabase = await createClient();
+  if (!supabase) return { error: 'Configuration missing.' };
+  const { data: request, error: requestError } = await supabase
+    .from('interior_design_requests')
+    .select('id, client_id, property_name')
+    .eq('id', requestId)
+    .maybeSingle();
+  if (requestError || !request) {
+    return { error: requestError?.message || 'Design request not found.' };
+  }
+
+  const { error } = await supabase.from('case_messages').insert({
+    interior_design_request_id: requestId,
+    sender_id: viewer.userId,
+    sender_name: viewer.fullName ?? viewer.email,
+    sender_email: viewer.email,
+    body,
+    visibility,
+  });
+  if (error) return { error: error.message };
+
+  if (visibility === 'client') {
+    await createNotification({
+      userId: request.client_id,
+      title: 'New message about your design request',
+      body: snippet(body),
+      type: 'interior_design',
+      linkUrl: `/interior-design/dashboard/requests/${requestId}`,
+      metadata: { request_id: requestId },
+    });
+  }
+
+  revalidatePath(`/admin/interior-design/${requestId}`);
+  revalidatePath(`/interior-design/dashboard/requests/${requestId}`);
+  revalidatePath('/admin/interior-design');
+  revalidatePath('/admin');
+  return { success: true };
+}
+
+export async function postInteriorDesignClientMessage(
+  prevState: CaseMessageFormState,
+  formData: FormData,
+): Promise<CaseMessageFormState> {
+  const viewer = await getViewerContext();
+  if (!viewer) return { error: 'You must be signed in.' };
+  if (viewer.role !== 'client') return { error: 'Not allowed.' };
+
+  const requestId = String(formData.get('interior_design_request_id') ?? '').trim();
+  const body = String(formData.get('body') ?? '').trim();
+  if (!requestId || !body) return { error: 'Message cannot be empty.' };
+
+  const supabase = await createClient();
+  if (!supabase) return { error: 'Configuration missing.' };
+  const { data: request, error: requestError } = await supabase
+    .from('interior_design_requests')
+    .select('id, client_id, property_name')
+    .eq('id', requestId)
+    .eq('client_id', viewer.userId)
+    .maybeSingle();
+  if (requestError || !request) {
+    return { error: requestError?.message || 'Design request not found.' };
+  }
+
+  const { error } = await supabase.from('case_messages').insert({
+    interior_design_request_id: requestId,
+    sender_id: viewer.userId,
+    sender_name: viewer.fullName ?? viewer.email,
+    sender_email: viewer.email,
+    body,
+    visibility: 'client',
+  });
+  if (error) return { error: error.message };
+
+  const adminClient = createAdminClient();
+  if (!adminClient) {
+    console.error('postInteriorDesignClientMessage: SUPABASE_SERVICE_ROLE_KEY is not configured.');
+  } else {
+    const notification = await createNotificationsForAdmins(
+      {
+        title: 'New client interior design message',
+        body: `${viewer.fullName || viewer.email || 'A client'} sent a message about ${request.property_name}.`,
+        type: 'interior_design',
+        linkUrl: `/admin/interior-design/${requestId}`,
+        metadata: { request_id: requestId, client_id: viewer.userId },
+      },
+      adminClient,
+    );
+    if ('error' in notification) {
+      console.error('postInteriorDesignClientMessage admin notification', notification.error);
+    }
+  }
+
+  revalidatePath(`/interior-design/dashboard/requests/${requestId}`);
+  revalidatePath(`/admin/interior-design/${requestId}`);
+  revalidatePath('/admin/interior-design');
   revalidatePath('/admin');
   return { success: true };
 }

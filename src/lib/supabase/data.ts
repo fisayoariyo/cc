@@ -12,6 +12,8 @@ import type {
   InquiryRow,
   AgentSupportTicketRow,
   AgentSupportTicketWithAgent,
+  InteriorDesignRequestRow,
+  InteriorDesignStageHistoryRow,
   NotificationRow,
   ProfileRow,
   PropertyRow,
@@ -42,6 +44,10 @@ const CONSTRUCTION_PROJECT_COLUMNS =
   'id, client_id, title, project_type, location, budget_range, timeline, description, current_stage, status, created_by, created_at, updated_at';
 const CONSTRUCTION_STAGE_HISTORY_COLUMNS =
   'id, project_id, stage_key, stage_label, note_to_client, changed_by, changed_at';
+const INTERIOR_DESIGN_REQUEST_COLUMNS =
+  'id, client_id, property_name, property_address, property_type, rooms, project_scope, style_preferences, budget_range, timeline, additional_notes, current_stage, created_at, updated_at';
+const INTERIOR_DESIGN_STAGE_HISTORY_COLUMNS =
+  'id, request_id, stage_key, stage_label, note_to_client, changed_by, changed_at';
 const NOTIFICATION_COLUMNS =
   'id, user_id, title, body, type, link_url, metadata, is_read, created_at';
 const SUCCESS_STORY_COLUMNS =
@@ -544,6 +550,75 @@ export async function getConstructionHistoryByProjectIds(
   for (const row of (data ?? []) as ConstructionStageHistoryRow[]) {
     if (!grouped[row.project_id]) grouped[row.project_id] = [];
     grouped[row.project_id].push(row);
+  }
+  return grouped;
+}
+
+export async function getInteriorDesignRequestsForClient(userId: string): Promise<InteriorDesignRequestRow[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from('interior_design_requests')
+    .select(INTERIOR_DESIGN_REQUEST_COLUMNS)
+    .eq('client_id', userId)
+    .order('created_at', { ascending: false });
+  if (error) {
+    console.error('getInteriorDesignRequestsForClient', error.message);
+    return [];
+  }
+  return (data ?? []) as InteriorDesignRequestRow[];
+}
+
+export async function getInteriorDesignRequestsForAdmin(): Promise<InteriorDesignRequestRow[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from('interior_design_requests')
+    .select(INTERIOR_DESIGN_REQUEST_COLUMNS)
+    .order('created_at', { ascending: false });
+  if (error) {
+    console.error('getInteriorDesignRequestsForAdmin', error.message);
+    return [];
+  }
+  return (data ?? []) as InteriorDesignRequestRow[];
+}
+
+export async function getInteriorDesignRequestById(
+  requestId: string,
+): Promise<InteriorDesignRequestRow | null> {
+  const supabase = await createClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from('interior_design_requests')
+    .select(INTERIOR_DESIGN_REQUEST_COLUMNS)
+    .eq('id', requestId)
+    .maybeSingle();
+  if (error) {
+    console.error('getInteriorDesignRequestById', error.message);
+    return null;
+  }
+  return (data as InteriorDesignRequestRow | null) ?? null;
+}
+
+export async function getInteriorDesignStageHistoryByRequestIds(
+  requestIds: string[],
+): Promise<Record<string, InteriorDesignStageHistoryRow[]>> {
+  if (!requestIds.length) return {};
+  const supabase = await createClient();
+  if (!supabase) return {};
+  const { data, error } = await supabase
+    .from('interior_design_stage_history')
+    .select(INTERIOR_DESIGN_STAGE_HISTORY_COLUMNS)
+    .in('request_id', requestIds)
+    .order('changed_at', { ascending: false });
+  if (error) {
+    console.error('getInteriorDesignStageHistoryByRequestIds', error.message);
+    return {};
+  }
+  const grouped: Record<string, InteriorDesignStageHistoryRow[]> = {};
+  for (const row of (data ?? []) as InteriorDesignStageHistoryRow[]) {
+    if (!grouped[row.request_id]) grouped[row.request_id] = [];
+    grouped[row.request_id].push(row);
   }
   return grouped;
 }

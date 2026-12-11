@@ -31,7 +31,7 @@ export async function requestPasswordReset(
   if (redirectUrl && role === 'agent') {
     redirectUrl.searchParams.set('role', 'agent');
   }
-  if (redirectUrl && (service === 'travel' || service === 'real_estate')) {
+  if (redirectUrl && (service === 'travel' || service === 'real_estate' || service === 'interior_design')) {
     redirectUrl.searchParams.set('role', 'client');
     redirectUrl.searchParams.set('service', service);
   }

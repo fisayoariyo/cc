@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Building2, Hammer, Plane, UserRound } from 'lucide-react';
+import { ArrowRight, Building2, Hammer, Paintbrush, Plane, UserRound } from 'lucide-react';
 import { AgentAuthBackArrow } from '@/components/auth/agent-auth-back-arrow';
 import { AgentFormFeedback } from '@/components/auth/agent-form-feedback';
 import { AGENT_AUTH_CONTENT_WIDTH, AgentAuthShell } from '@/components/auth/AgentAuthShell';
@@ -31,6 +31,14 @@ const PORTALS = [
     label: 'Construction Client',
     description: 'Project requests, BOQ milestones, and construction tracking.',
     icon: Hammer,
+  },
+  {
+    role: 'client' as const,
+    service: 'interior_design' as const,
+    defaultNext: '/interior-design/dashboard',
+    label: 'Interior Design Client',
+    description: 'Share your property brief and follow design project updates.',
+    icon: Paintbrush,
   },
   {
     role: 'agent' as const,

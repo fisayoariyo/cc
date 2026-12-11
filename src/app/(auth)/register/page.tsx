@@ -10,7 +10,9 @@ export default async function RegisterPage({
 
   const defaultRole = role === 'agent' ? 'agent' : 'client';
   const defaultService =
-    service === 'real_estate' || service === 'construction' ? service : 'travel';
+    service === 'real_estate' || service === 'construction' || service === 'interior_design'
+      ? service
+      : 'travel';
 
   return <RegisterForm defaultRole={defaultRole} defaultService={defaultService} />;
 }

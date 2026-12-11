@@ -32,7 +32,7 @@ export function ResetPasswordForm({
   service,
 }: {
   agentMode?: boolean;
-  service?: 'travel' | 'real_estate';
+  service?: 'travel' | 'real_estate' | 'interior_design';
 }) {
   const router = useRouter();
   const [supabase, setSupabase] = useState<SupabaseClient | null>(null);

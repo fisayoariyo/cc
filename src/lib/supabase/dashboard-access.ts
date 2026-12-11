@@ -11,6 +11,7 @@ import {
 } from '@/lib/supabase/viewer-headers';
 
 import type { AgentViewer } from '@/lib/agent-viewer-types';
+import type { ClientServiceType } from '@/lib/types/database';
 
 export type ViewerContext = AgentViewer;
 
@@ -113,7 +114,7 @@ export const getViewerContext = cache(async (): Promise<ViewerContext | null> =>
   return viewerFromProfile(user, profile);
 });
 
-export const hasClientService = cache(async (userId: string, service: 'travel' | 'real_estate' | 'construction') => {
+export const hasClientService = cache(async (userId: string, service: ClientServiceType) => {
   const supabase = await createClient();
   if (!supabase) return false;
   const { data } = await supabase
@@ -130,7 +131,7 @@ export async function requireClientDashboardAccess({
   service,
   loginNext,
 }: {
-  service: 'travel' | 'real_estate' | 'construction';
+  service: ClientServiceType;
   loginNext: string;
 }) {
   const viewer = await getViewerContext();

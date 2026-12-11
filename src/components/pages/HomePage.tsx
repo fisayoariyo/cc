@@ -227,11 +227,11 @@ export default function HomePage({
               },
               {
                 title: 'Interior Design',
-                description: 'Shape welcoming, functional spaces with thoughtful interior design support.',
-                href: '/contact?service=interior-design',
+                description: 'Share your property and goals, then follow each design update in your dashboard.',
+                href: '/register?role=client&service=interior_design',
                 image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80',
                 icon: Building2,
-                action: 'Discuss interior design',
+                action: 'Start a design request',
                 imageAlt: 'Warm, contemporary living room interior',
               },
             ].map((service, index) => (

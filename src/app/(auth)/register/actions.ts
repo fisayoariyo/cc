@@ -30,7 +30,9 @@ export async function signUp(prevState: SignUpState, formData: FormData): Promis
   const role = rawRole === 'agent' ? 'agent' : 'client';
   const rawService = String(formData.get('service_interest') ?? 'travel');
   const serviceInterest =
-    rawService === 'real_estate' || rawService === 'construction' ? rawService : 'travel';
+    rawService === 'real_estate' || rawService === 'construction' || rawService === 'interior_design'
+      ? rawService
+      : 'travel';
   const phone = String(formData.get('phone') ?? '').trim();
   const passportNumber = String(formData.get('passport_number') ?? '').trim();
   const preferredLocation = String(formData.get('preferred_location') ?? '').trim();
@@ -65,7 +67,11 @@ export async function signUp(prevState: SignUpState, formData: FormData): Promis
   if (role === 'agent') {
     if (!phone) return { error: 'Phone is required for agent registration.' };
   } else {
-    if (serviceInterest === 'travel' || serviceInterest === 'construction') {
+    if (
+      serviceInterest === 'travel' ||
+      serviceInterest === 'construction' ||
+      serviceInterest === 'interior_design'
+    ) {
       if (!phone) return { error: 'Phone number is required for this client account.' };
     }
     if (serviceInterest === 'real_estate') {

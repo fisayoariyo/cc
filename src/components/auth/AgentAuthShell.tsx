@@ -20,7 +20,14 @@ import { cn } from '@/components/ui/utils';
 const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=80';
 
-export type AuthShellVariant = 'admin' | 'agent' | 'travel' | 'real_estate' | 'construction' | 'generic';
+export type AuthShellVariant =
+  | 'admin'
+  | 'agent'
+  | 'travel'
+  | 'real_estate'
+  | 'construction'
+  | 'interior_design'
+  | 'generic';
 
 const SHELL_VISUALS: Record<
   AuthShellVariant,
@@ -53,6 +60,12 @@ const SHELL_VISUALS: Record<
   construction: {
     title: 'Build with structure and clarity',
     copy: 'Start a construction request, book consultation, and follow BOQ, milestone, and handover updates from one workspace.',
+    imageUrl: '/images/construction-hero-bk.jpg',
+    imageClassName: 'object-cover object-center',
+  },
+  interior_design: {
+    title: 'Create a space that feels like yours',
+    copy: 'Share your property and design goals, then follow each project update with the Charis Consult team.',
     imageUrl: '/images/construction-hero-bk.jpg',
     imageClassName: 'object-cover object-center',
   },

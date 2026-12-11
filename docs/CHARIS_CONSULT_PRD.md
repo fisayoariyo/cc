@@ -16,15 +16,16 @@
 
 ## 1. Executive summary
 
-Charis Consult is a premium Nigerian hospitality-led digital platform that unifies three service lines under one brand:
+Charis Consult is a premium Nigerian hospitality-led digital platform that unifies four service lines under one brand:
 
 1. **Real Estate** — browse, inquire about, and (for verified agents) list properties for Buy / Rent / Short-let.
 2. **Construction** — inquiry-to-handover project tracking for build clients, with a public marketing narrative.
 3. **Travel & Mobility** — case-managed applications for education, work abroad, leisure, relocation, visa/embassy support, and health/medical travel.
+4. **Interior Design** — client-submitted design requests with property briefs, project stages, and direct updates from the admin team.
 
 The platform serves four actor types: **anonymous visitors**, **clients**, **agents**, and **admins**. Authentication is Supabase Auth (SSR cookies). Authorization is defense-in-depth: middleware route gates, layout/action role checks, and Postgres RLS.
 
-**Business model (current):** no client checkout gateway. Agent listing rights unlock after admin verification **and** a manual **₦5,000** onboarding fee (bank transfer + WhatsApp receipt + admin confirmation). Client travel/construction fees are handled offline; the product tracks case stages and documents.
+**Business model (current):** no client checkout gateway. Agent listing rights unlock after admin verification **and** a manual **₦5,000** onboarding fee (bank transfer + WhatsApp receipt + admin confirmation). Client travel, construction, and interior-design fees are handled offline; the product tracks service requests and progress.
 
 ---
 
@@ -40,7 +41,7 @@ Be the trusted digital front door for DotCharis: bright, premium, mobile-first e
 |----|------|-----------------------------|
 | G1 | Convert visitors into service clients | Public landings → register with service intent → service dashboard |
 | G2 | Grow quality property inventory | Agent onboarding, moderation, featured listings |
-| G3 | Make ops runnable by non-engineers | Admin portals for listings, agents, travel, construction, inquiries, stories |
+| G3 | Make ops runnable by non-engineers | Admin portals for listings, agents, travel, construction, interior design, inquiries, stories |
 | G4 | Transparent case progress | Stage histories + notifications + document review states |
 | G5 | Trust & compliance | Role isolation, document review, verification before listing unlock |
 | G6 | Brand differentiation | Light/airy design; GSAP scroll narratives on Travel & Construction |
@@ -64,7 +65,7 @@ Be the trusted digital front door for DotCharis: bright, premium, mobile-first e
 
 | Role | Who | Primary surfaces |
 |------|-----|------------------|
-| **client** | Service seekers (travel, property interest, construction) | `/dashboard`, `/travel/dashboard`, `/real-estate/dashboard`, `/real-estate/construction/dashboard` |
+| **client** | Service seekers (travel, property interest, construction, interior design) | `/dashboard`, `/travel/dashboard`, `/real-estate/dashboard`, `/real-estate/construction/dashboard`, `/interior-design/dashboard` |
 | **agent** | Property listers after KYC + fee | `/agent/*` |
 | **admin** | Internal ops / owners | `/admin/*` (login at `/admin/login`) |
 
@@ -81,13 +82,16 @@ Browses Buy/Rent/Short-let across cities; saves favorites, compares, optionally 
 **P3 — Construction client (Chioma)**  
 Wants a build managed with milestones; follows project stages and notes from the team.
 
-**P4 — Listing agent (Emeka)**  
+**P4 — Interior design client (Amara)**
+Needs design help for a property they own or manage; submits a property brief and follows consultations, proposals, and design updates from the team.
+
+**P5 — Listing agent (Emeka)**
 Completes identity/location/details, waits for verification, pays ₦5,000, then creates moderated listings.
 
-**P5 — Ops admin (Ngozi)**  
-Verifies agents, confirms payments, moderates listings, advances travel/construction stages, reviews docs, manages inquiries and success stories.
+**P6 — Ops admin (Ngozi)**
+Verifies agents, confirms payments, moderates listings, advances travel/construction/interior-design stages, reviews docs, manages inquiries and success stories.
 
-**P6 — Anonymous visitor**  
+**P7 — Anonymous visitor**
 Consumes marketing pages, success stories, property listings; may submit contact inquiry.
 
 ---
@@ -99,10 +103,11 @@ Consumes marketing pages, success stories, property listings; may submit contact
 - Marketing site (home, about, contact, privacy, terms, blog teaser, success stories)
 - Real estate landing, property list/detail, client RE tools (favorites, compare, saved searches)
 - Construction landing (scroll narrative) + client project dashboard + admin project management
+- Interior design client dashboard for property briefs, request progress, and admin/client messages
 - Travel landing (scroll narrative) + client travel dashboard (applications, docs, updates, profile, help)
 - Auth: register/login, email verify, password recovery (incl. agent OTP path)
 - Agent onboarding state machine + under-review + payment gate + listings CRUD
-- Admin: overview, listings, agents, travel applications, construction projects, inquiries, reported issues, success stories
+- Admin: overview, listings, agents, travel applications, construction projects, interior design requests, inquiries, reported issues, success stories
 - In-app notifications; case messaging threads; agent support tickets
 - Manual agent onboarding payment confirmation (no live Paystack)
 
@@ -163,7 +168,7 @@ Canonical public paths (rewrites in `next.config.ts`):
 
 | Path | Purpose |
 |------|---------|
-| `/dashboard` | Service picker / resolver (travel \| real_estate \| construction) |
+| `/dashboard` | Service picker / resolver (travel \| real_estate \| construction \| interior_design) |
 | `/travel/dashboard` | Travel hub |
 | `/travel/dashboard/applications` | Applications list/create |
 | `/travel/dashboard/updates` | Stage / timeline updates |
@@ -171,6 +176,8 @@ Canonical public paths (rewrites in `next.config.ts`):
 | `/travel/dashboard/help` | Help |
 | `/real-estate/dashboard` | Favorites / compare / saved searches |
 | `/real-estate/construction/dashboard` | Construction projects view |
+| `/interior-design/dashboard` | Interior design requests and client updates |
+| `/interior-design/dashboard/requests/[requestId]` | Property brief, stage history, and client conversation |
 
 ### 5.5 Agent portal
 
@@ -191,13 +198,15 @@ Canonical public paths (rewrites in `next.config.ts`):
 | `/admin/agents`, `/[id]` | Verify agents + confirm onboarding payment |
 | `/admin/travel-applications`, `/[id]` | Case management + docs + stages |
 | `/admin/construction-projects` | Create/update project stages |
+| `/admin/interior-design` | Review requests and manage client updates |
+| `/admin/interior-design/[requestId]` | Property brief, messages, and stage history |
 | `/admin/inquiries` | Contact inbox |
 | `/admin/reported-issues`, `/[id]` | Issue triage |
 | `/admin/success-stories`, `/new`, `/[id]` | CMS |
 
 ### 5.7 Middleware-protected prefixes
 
-`/dashboard`, `/admin`, `/agent`, `/travel|/travels/dashboard`, `/real-estate/dashboard`, `/real-estate/construction/dashboard`.
+`/dashboard`, `/admin`, `/agent`, `/travel|/travels/dashboard`, `/real-estate/dashboard`, `/real-estate/construction/dashboard`, `/interior-design/dashboard`.
 
 ---
 
@@ -216,7 +225,7 @@ Visitor → /contact → submit form
 ### 6.2 Client registration → service dashboard
 
 ```
-Visitor → /register?role=client&service=travel|real_estate|construction
+Visitor → /register?role=client&service=travel|real_estate|construction|interior_design
   → Collect: name, email, password, phone, gender (+ service-specific metadata)
   → Supabase signUp → email verification
   → /auth/callback → /dashboard
@@ -301,6 +310,24 @@ Client (construction entitled)
 Inquiry Received → Consultation Scheduled → Quotation Sent → Agreement Signed → Construction in Progress → Milestone Update → Nearing Completion → Handover Complete  
 
 Clients do **not** self-create projects in the current product model (admin-driven).
+
+### 6.5.1 Interior design request flow
+
+```
+Client with interior_design entitlement
+  → /interior-design/dashboard → submit manual property brief
+  → interior_design_requests + initial request_received history entry
+  → Admin reviews /admin/interior-design/[requestId]
+  → Admin updates stages and sends client-visible messages
+  → Client follows progress and replies from the request detail page
+```
+
+Clients enter property details directly; requests do not require a matching public listing. The request captures the property name, address/location, type, rooms, project scope, style preferences, budget, timeline, and optional notes.
+
+#### Interior design stages
+
+Request received → Consultation scheduled → Design brief confirmed → Proposal sent → Awaiting approval → Design in progress → Completed
+An admin may also put a request on hold.
 
 ### 6.6 Agent onboarding → listing unlock
 
@@ -458,7 +485,7 @@ Bootstrap: elevate a user manually in SQL (`update profiles set role='admin'`) �
 |-------|---------|
 | `profiles` | User identity, role, status, agent onboarding columns, `onboarding_paid` |
 | `agent_profiles` | Legacy/supplemental agent verification & fee fields |
-| `client_services` | Entitlements: `travel` \| `real_estate` \| `construction` |
+| `client_services` | Entitlements: `travel` \| `real_estate` \| `construction` \| `interior_design` |
 | `properties` | Listings inventory + moderation |
 | `favorite_properties` | Client favorites |
 | `compare_properties` | Client compare set |
@@ -468,12 +495,14 @@ Bootstrap: elevate a user manually in SQL (`update profiles set role='admin'`) �
 | `application_stage_history` | Travel timeline |
 | `construction_projects` | Build jobs |
 | `construction_stage_history` | Construction timeline |
+| `interior_design_requests` | Client property briefs and design cases |
+| `interior_design_stage_history` | Interior design request timeline |
 | `notifications` | In-app alerts |
 | `inquiries` | Contact form inbox |
 | `agent_onboarding_payments` | Fee ledger |
 | `agent_support_tickets` | Agent help desk |
 | `success_stories` | Marketing CMS |
-| `case_messages` | Threads on inquiry / travel / construction |
+| `case_messages` | Threads on inquiry / travel / construction / interior design |
 
 ### 8.2 Key status enums (product language)
 
@@ -687,7 +716,7 @@ Server: `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_APP_URL` as needed
 | Stage | Ordered case milestone key |
 | Moderation | Admin review before listing is public `active` |
 | RLS | Row Level Security in Postgres |
-| Case message | Threaded note on inquiry/travel/construction |
+| Case message | Threaded note on inquiry/travel/construction/interior design |
 | GSAP narrative | Scroll-driven storytelling on Travel/Construction landings |
 
 ---

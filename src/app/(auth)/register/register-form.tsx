@@ -41,6 +41,10 @@ const CLIENT_COPY = {
     title: 'Create Construction Account',
     description: 'Open your Charis Consult construction workspace to start a project and track milestones.',
   },
+  interior_design: {
+    title: 'Create Interior Design Account',
+    description: 'Open your Charis Consult interior design workspace to submit a property brief and follow updates.',
+  },
 } as const;
 
 export function RegisterForm({
@@ -48,7 +52,7 @@ export function RegisterForm({
   defaultService,
 }: {
   defaultRole: 'client' | 'agent';
-  defaultService: 'travel' | 'real_estate' | 'construction';
+  defaultService: 'travel' | 'real_estate' | 'construction' | 'interior_design';
 }) {
   const [state, formAction, isPending] = useActionState<SignUpState, FormData>(signUp, null);
   const router = useRouter();
@@ -352,7 +356,9 @@ export function RegisterForm({
             </div>
           </div>
 
-          {defaultService === 'travel' || defaultService === 'construction' ? (
+          {defaultService === 'travel' ||
+          defaultService === 'construction' ||
+          defaultService === 'interior_design' ? (
             <>
               <div className={AGENT_FIELD_BLOCK}>
                 <Label htmlFor="phone" className={AGENT_LABEL_CLASS}>

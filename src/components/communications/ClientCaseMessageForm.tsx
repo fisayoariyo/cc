@@ -5,13 +5,22 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import type { CaseMessageFormState } from '@/app/actions/case-messages';
 
-export function ClientCaseMessageForm({
-  action,
-  applicationId,
-}: {
-  action: (state: CaseMessageFormState, formData: FormData) => Promise<CaseMessageFormState>;
-  applicationId: string;
-}) {
+export function ClientCaseMessageForm(
+  props:
+    | {
+        action: (state: CaseMessageFormState, formData: FormData) => Promise<CaseMessageFormState>;
+        applicationId: string;
+        requestId?: never;
+      }
+    | {
+        action: (state: CaseMessageFormState, formData: FormData) => Promise<CaseMessageFormState>;
+        requestId: string;
+        applicationId?: never;
+      },
+) {
+  const { action } = props;
+  const parentField = 'requestId' in props ? 'interior_design_request_id' : 'application_id';
+  const parentId = 'requestId' in props ? props.requestId : props.applicationId;
   const [state, formAction, isPending] = useActionState<CaseMessageFormState, FormData>(action, null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -23,7 +32,7 @@ export function ClientCaseMessageForm({
 
   return (
     <form ref={formRef} action={formAction} className="space-y-3 rounded-2xl border border-border bg-muted/20 p-4">
-      <input type="hidden" name="application_id" value={applicationId} />
+      <input type="hidden" name={parentField} value={parentId} />
       <Textarea
         name="body"
         required

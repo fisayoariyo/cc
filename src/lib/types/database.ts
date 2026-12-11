@@ -1,8 +1,8 @@
 /** Mirrors the live public schema export; travel stages are stored as text keys. */
 
 export type UserRole = 'admin' | 'agent' | 'client';
-export type ClientServiceType = 'travel' | 'real_estate' | 'construction';
-export type SuccessStoryServiceType = ClientServiceType;
+export type ClientServiceType = 'travel' | 'real_estate' | 'construction' | 'interior_design';
+export type SuccessStoryServiceType = 'travel' | 'real_estate' | 'construction';
 
 export type PropertyStatus =
   | 'draft'
@@ -195,6 +195,33 @@ export type ConstructionStageHistoryRow = {
   changed_at: string;
 };
 
+export type InteriorDesignRequestRow = {
+  id: string;
+  client_id: string;
+  property_name: string;
+  property_address: string;
+  property_type: string;
+  rooms: string;
+  project_scope: string;
+  style_preferences: string | null;
+  budget_range: string | null;
+  timeline: string | null;
+  additional_notes: string | null;
+  current_stage: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type InteriorDesignStageHistoryRow = {
+  id: string;
+  request_id: string;
+  stage_key: string;
+  stage_label: string;
+  note_to_client: string | null;
+  changed_by: string | null;
+  changed_at: string;
+};
+
 export type NotificationRow = {
   id: string;
   user_id: string;
@@ -241,6 +268,7 @@ export type CaseMessageRow = {
   inquiry_id: string | null;
   travel_application_id: string | null;
   construction_project_id: string | null;
+  interior_design_request_id: string | null;
   sender_id: string | null;
   sender_name: string | null;
   sender_email: string | null;
