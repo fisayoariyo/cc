@@ -42,7 +42,12 @@ export async function requestPasswordReset(
     redirectUrl.searchParams.set('role', 'client');
     redirectUrl.searchParams.set('service', service);
   }
-  const redirectTo = redirectUrl?.toString();
+  const callbackUrl = origin ? new URL('/auth/callback', origin) : null;
+  if (callbackUrl && redirectUrl) {
+    callbackUrl.searchParams.set('flow', 'password-recovery');
+    callbackUrl.searchParams.set('next', `${redirectUrl.pathname}${redirectUrl.search}`);
+  }
+  const redirectTo = callbackUrl?.toString();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo,
   });

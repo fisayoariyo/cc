@@ -13,30 +13,41 @@ function loginErrorRedirect(origin: string, error: string, next = '/dashboard') 
 
 /**
  * Supabase email confirmation / OAuth redirects here with ?code=… (PKCE).
- * Add this URL to Supabase → Authentication → URL Configuration → Redirect URLs:
- *   http://localhost:3000/auth/callback
- *   https://your-domain.com/auth/callback
+ * Add these patterns to Supabase → Authentication → URL Configuration → Redirect URLs:
+ *   http://localhost:3000/auth/callback*
+ *   https://your-domain.com/auth/callback*
  */
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const origin = url.origin;
   const code = url.searchParams.get('code');
-  const nextRaw = url.searchParams.get('next') ?? '/dashboard';
-  const next = nextRaw.startsWith('/') && !nextRaw.startsWith('//') ? nextRaw : '/dashboard';
+  const isPasswordRecovery = url.searchParams.get('flow') === 'password-recovery';
+  const fallbackNext = isPasswordRecovery ? '/reset-password' : '/dashboard';
+  const nextRaw = url.searchParams.get('next') ?? fallbackNext;
+  const safeNext = nextRaw.startsWith('/') && !nextRaw.startsWith('//') ? nextRaw : fallbackNext;
+  const next =
+    isPasswordRecovery && !safeNext.startsWith('/reset-password') ? fallbackNext : safeNext;
+  const redirectToNext = () => NextResponse.redirect(new URL(next, origin));
 
   const err =
     url.searchParams.get('error_description') ?? url.searchParams.get('error');
   if (err) {
-    return loginErrorRedirect(origin, err, next);
+    return isPasswordRecovery ? redirectToNext() : loginErrorRedirect(origin, err, next);
   }
 
   if (code) {
     const supabase = await createClient();
     if (!supabase) {
-      return loginErrorRedirect(origin, 'Authentication is not configured.', next);
+      return isPasswordRecovery
+        ? redirectToNext()
+        : loginErrorRedirect(origin, 'Authentication is not configured.', next);
     }
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
+      if (isPasswordRecovery) {
+        return redirectToNext();
+      }
+
       const {
         data: { user },
       } = await supabase.auth.getUser();
@@ -64,7 +75,13 @@ export async function GET(request: Request) {
 
       return NextResponse.redirect(new URL(next, origin));
     }
-    return loginErrorRedirect(origin, error.message, next);
+    return isPasswordRecovery
+      ? redirectToNext()
+      : loginErrorRedirect(origin, error.message, next);
+  }
+
+  if (isPasswordRecovery) {
+    return redirectToNext();
   }
 
   return loginErrorRedirect(
