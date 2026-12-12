@@ -259,9 +259,13 @@ export function ResetPasswordForm({
             <>
               {sessionError ? (
                 <AgentFormFeedback>
-                  {sessionError}{' '}
-                  <Link href={requestLinkHref} className="underline">Request a new link</Link>
-                  {' and open it in the same browser you used to request it.'}
+                  <p>
+                    {sessionError}{' '}
+                    <Link href={requestLinkHref} className="underline">
+                      Request a new link
+                    </Link>
+                    {' and open it in the same browser you used to request it.'}
+                  </p>
                 </AgentFormFeedback>
               ) : null}
               {toast ? <AgentFormFeedback variant={toast.variant}>{toast.message}</AgentFormFeedback> : null}
