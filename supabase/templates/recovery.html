@@ -1,0 +1,4 @@
+<h2>Reset your Charis Consult password</h2>
+<p>Use this link to choose a new password. You can open it on any device.</p>
+<p><a href="{{ if .RedirectTo }}{{ .RedirectTo }}{{ else }}{{ .SiteURL }}/reset-password{{ end }}#recovery_token={{ .TokenHash }}">Reset password</a></p>
+<p>If you didn't request this change, you can ignore this email.</p>

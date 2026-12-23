@@ -78,9 +78,7 @@ export async function requestAdminPasswordReset(
   }
   const protocol = requestHeaders.get('x-forwarded-proto') ?? 'http';
   const origin = `${protocol}://${host}`;
-  const redirectUrl = new URL('/auth/callback', origin);
-  redirectUrl.searchParams.set('flow', 'password-recovery');
-  redirectUrl.searchParams.set('next', '/reset-password?role=admin');
+  const redirectUrl = new URL('/reset-password?role=admin', origin);
   const { error } = await supabase.auth.resetPasswordForEmail(viewer.email, {
     redirectTo: redirectUrl.toString(),
   });

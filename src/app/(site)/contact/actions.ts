@@ -24,6 +24,30 @@ export async function submitInquiry(
     return { error: 'Please enter a valid email address.' };
   }
 
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const token = String(formData.get('cf-turnstile-response') ?? '');
+  if (!secret) {
+    console.error('submitInquiry: TURNSTILE_SECRET_KEY is not configured.');
+    return { error: 'The contact form is temporarily unavailable. Please try again later.' };
+  }
+  if (!token || token.length > 2048) {
+    return { error: 'Please complete the security check and try again.' };
+  }
+  try {
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret, response: token }),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10000),
+    });
+    const result = await response.json() as { success?: boolean; action?: string };
+    if (!response.ok || !result.success || result.action !== 'contact') {
+      return { error: 'Security verification failed. Please try again.' };
+    }
+  } catch {
+    return { error: 'Security verification is temporarily unavailable. Please try again.' };
+  }
+
   // This server action must use the service role; falling back to the visitor's
   // session makes the insert depend on whichever RLS policies are deployed.
   const supabase = createAdminClient();

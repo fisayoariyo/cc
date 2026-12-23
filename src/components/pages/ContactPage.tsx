@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, Phone, Mail, Clock, CheckCircle2, X } from 'lucide-react';
 import { submitInquiry, type InquirySubmitState } from '@/app/(site)/contact/actions';
 import { LandingHeroTitle } from '@/components/landing/landing-hero-title';
+import { ContactTurnstile } from '@/components/contact/turnstile';
 
 export default function ContactPage() {
   const [state, formAction, isPending] = useActionState<InquirySubmitState, FormData>(submitInquiry, null);
@@ -129,11 +130,12 @@ export default function ContactPage() {
                   />
                 </div>
 
+                <ContactTurnstile submission={state} />
                 <motion.button
                   type="submit"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  disabled={isPending}
+                  disabled={isPending || !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
                   className="w-full px-8 py-4 bg-primary text-primary-foreground text-sm font-medium rounded-xl hover:bg-primary/90 transition-colors shadow-md shadow-primary/15"
                 >
                   {isPending ? 'Sending…' : 'Send Message'}

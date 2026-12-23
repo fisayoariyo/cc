@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Eye, EyeOff, LockKeyhole } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
@@ -25,7 +25,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/components/ui/utils';
-import type { SupabaseClient } from '@supabase/supabase-js';
+import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js';
 
 export function ResetPasswordForm({
   agentMode = false,
@@ -39,6 +39,7 @@ export function ResetPasswordForm({
   service?: 'travel' | 'real_estate' | 'construction' | 'interior_design';
 }) {
   const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
+  const recoveryToken = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const [sessionError, setSessionError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -86,11 +87,29 @@ export function ResetPasswordForm({
       setReady(true);
       return;
     }
+    const token = hash.get('recovery_token');
+    if (token) {
+      recoveryToken.current = token;
+      setSupabase(createSupabaseClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        {
+          auth: {
+            storageKey: 'password-recovery',
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false,
+          },
+        },
+      ));
+      setReady(true);
+      return;
+    }
     setSupabase(createClient());
   }, [recoveryFailed]);
 
   useEffect(() => {
-    if (!supabase) return;
+    if (!supabase || recoveryToken.current) return;
     void (async () => {
       const { data } = await supabase.auth.getSession();
       if (!data.session) {
@@ -122,15 +141,36 @@ export function ResetPasswordForm({
     }
 
     setPending(true);
-    const { error: updateError } = await supabase.auth.updateUser({ password });
-    setPending(false);
+    try {
+      if (recoveryToken.current) {
+        const { data, error } = await supabase.auth.verifyOtp({
+          token_hash: recoveryToken.current,
+          type: 'recovery',
+        });
+        if (error || !data.session) {
+          if (error?.name === 'AuthRetryableFetchError') {
+            setToast({ variant: 'error', message: 'Could not verify the link right now. Try again.' });
+          } else {
+            setSessionError('This reset link could not be verified.');
+          }
+          return;
+        }
+        recoveryToken.current = null;
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+      }
 
-    if (updateError) {
-      setToast({ variant: 'error', message: humanizeAuthError(updateError.message) });
-      return;
+      const { error: updateError } = await supabase.auth.updateUser({ password });
+      if (updateError) {
+        setToast({ variant: 'error', message: humanizeAuthError(updateError.message) });
+        return;
+      }
+
+      setPasswordUpdated(true);
+    } catch {
+      setToast({ variant: 'error', message: 'Could not update your password right now. Try again.' });
+    } finally {
+      setPending(false);
     }
-
-    setPasswordUpdated(true);
   }
 
   return (
@@ -264,7 +304,7 @@ export function ResetPasswordForm({
                     <Link href={requestLinkHref} className="underline">
                       Request a new link
                     </Link>
-                    {' and open it in the same browser you used to request it.'}
+                    {'.'}
                   </p>
                 </AgentFormFeedback>
               ) : null}

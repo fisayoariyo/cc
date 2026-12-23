@@ -38,29 +38,23 @@ async function sendPasswordResetEmail(email: string, role: string, service: stri
   const supabase = await createClient();
   if (!supabase) return { error: 'Authentication is not configured. Check environment variables.' };
   const origin = await getAppOrigin();
-  const redirectUrl = origin ? new URL('/reset-password', origin) : null;
-  if (redirectUrl && role === 'agent') {
+  if (!origin) return { error: 'Could not determine the application address. Please try again.' };
+  const redirectUrl = new URL('/reset-password', origin);
+  if (role === 'agent') {
     redirectUrl.searchParams.set('role', 'agent');
-  } else if (redirectUrl && role === 'admin') {
+  } else if (role === 'admin') {
     redirectUrl.searchParams.set('role', 'admin');
   } else if (
-    redirectUrl &&
-    (service === 'travel' ||
-      service === 'real_estate' ||
-      service === 'construction' ||
-      service === 'interior_design')
+    service === 'travel' ||
+    service === 'real_estate' ||
+    service === 'construction' ||
+    service === 'interior_design'
   ) {
     redirectUrl.searchParams.set('role', 'client');
     redirectUrl.searchParams.set('service', service);
   }
-  const callbackUrl = origin ? new URL('/auth/callback', origin) : null;
-  if (callbackUrl && redirectUrl) {
-    callbackUrl.searchParams.set('flow', 'password-recovery');
-    callbackUrl.searchParams.set('next', `${redirectUrl.pathname}${redirectUrl.search}`);
-  }
-  const redirectTo = callbackUrl?.toString();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo,
+    redirectTo: redirectUrl.toString(),
   });
   if (error) {
     return { error: humanizeAuthError(error.message) };
